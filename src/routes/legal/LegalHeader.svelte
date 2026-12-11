@@ -9,7 +9,7 @@
 	<meta name="description" content={meta} />
 </svelte:head>
 
-<div class="flex basis-full items-center justify-between gap-2 mb-8">
+<div class="flex basis-full flex-col gap-2 mb-8 sm:flex-row sm:items-center sm:justify-between">
 	<Item.Title class="text-2xl! md:text-3xl! text-primary">{title}</Item.Title>
 	<Item.Description>Effective Date: {date}</Item.Description>
 </div>

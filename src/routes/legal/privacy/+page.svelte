@@ -64,7 +64,7 @@
 		}} />
 
 	<Item.Root>
-		<div class="flex basis-full items-center justify-between gap-2">
+		<div class="flex basis-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
 			<Item.Title>How We Use Your Information</Item.Title>
 		</div>
 		<Item.Content>
@@ -117,7 +117,7 @@
 		}} />
 
 	<Item.Root>
-		<div class="flex basis-full items-center justify-between gap-2">
+		<div class="flex basis-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
 			<Item.Title>Data Security</Item.Title>
 			<Item.Description>We implement appropriate technical and organizational measures to protect your personal information, including:</Item.Description>
 		</div>
@@ -180,7 +180,7 @@
 		id="your-rights" />
 
 	<Item.Root id="data-retention">
-		<div class="flex basis-full items-center justify-between gap-2">
+		<div class="flex basis-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
 			<Item.Title>Data Retention</Item.Title>
 			<Item.Description>We retain your personal information for as long as necessary to fulfill the purposes for which it was collected, including:</Item.Description>
 		</div>
@@ -219,7 +219,7 @@
 		material changes by posting the new Privacy Policy on this page. We encourage you to review this Privacy Policy periodically for any changes.</Prose>
 
 	<Item.Root>
-		<div class="flex basis-full items-center justify-between gap-2">
+		<div class="flex basis-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
 			<Item.Title>Contact Us</Item.Title>
 			<Item.Description>If you have any questions or concerns about our Privacy Policy or our data practices, please contact us at:</Item.Description>
 		</div>
