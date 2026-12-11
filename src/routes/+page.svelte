@@ -158,13 +158,9 @@
 
 	<section class="border-t bg-muted/60 dark:bg-black/40 px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto w-full" {@attach scrollReveal({ y: 40 })}>
-			<div class="flex flex-col items-center md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
-				<div class="text-center md:text-left">
-					<p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-widest mb-3">01 / Education</p>
-					<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2 text-[#BA0C2F]">University of Georgia</h2>
-					<p class="text-muted-foreground text-base sm:text-lg">Athens, GA</p>
-				</div>
-				<img src="/uga-logo.png" alt="University of Georgia" class="h-16 sm:h-20 md:h-24 object-contain brightness-0 dark:invert" />
+			<div class="mb-12 md:mb-16 text-center md:text-left">
+				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2 text-[#BA0C2F]">University of Georgia</h2>
+				<p class="text-muted-foreground text-base sm:text-lg">Athens, GA</p>
 			</div>
 
 			<Item.Group class="grid! grid-cols-1 2xl:grid-cols-2 gap-6">
@@ -260,7 +256,6 @@
 	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto" {@attach scrollReveal({ y: 40 })}>
 			<div class="mb-12 md:mb-16 text-center md:text-left">
-				<p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-widest mb-3">02 / Work</p>
 				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Projects</h2>
 			</div>
 
@@ -309,7 +304,6 @@
 	<section class="border-t bg-muted/60 dark:bg-black/40 px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto">
 			<div class="mb-4 md:mb-8 text-center md:text-left" {@attach scrollReveal({ y: 40 })}>
-				<p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-widest mb-3">03 / Services</p>
 				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">What I Build</h2>
 				<p class="text-muted-foreground text-base sm:text-lg">Scheduling, client management, and workflow automation for businesses.</p>
 			</div>
@@ -361,8 +355,7 @@
 		</div>
 	</section>
 
-	<section class="border-t flex flex-col items-center gap-10 px-4 sm:px-6 py-20 sm:py-24 md:py-32">
-		<p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-widest">04 / Contact</p>
+	<section class="border-t grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
 		<WalkingBorder duration={10}>
 			<Card.Root class="w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-center">
 				<Card.Header>
