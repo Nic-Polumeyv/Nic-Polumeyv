@@ -30,7 +30,7 @@
 	];
 </script>
 
-<svg viewBox="0 0 320 240" fill="none" class="w-full">
+<svg viewBox="20 15 280 195" fill="none" class="mx-auto w-full max-w-56 sm:max-w-xs">
 	{#each edges as [a, b] (`${a}-${b}`)}
 		<line x1={nodes[a]!.x} y1={nodes[a]!.y} x2={nodes[b]!.x} y2={nodes[b]!.y} class="stroke-primary" stroke-width="1" stroke-dasharray="3 3" opacity="0.2" />
 	{/each}

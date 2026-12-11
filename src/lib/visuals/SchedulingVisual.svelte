@@ -62,20 +62,20 @@
 	];
 </script>
 
-<div class="grid w-full grid-cols-1 sm:grid-cols-[18rem_1fr] gap-4" inert>
-	<div class="bg-card shadow-sm p-4 sm:p-5">
-		<p class="text-sm font-semibold">January 2026</p>
+<div class="grid w-full grid-cols-1 gap-5 sm:grid-cols-[16rem_1fr] sm:gap-8" inert>
+	<div>
+		<p class="text-xs font-semibold sm:text-sm">January 2026</p>
 
-		<div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted-foreground">
+		<div class="mt-3 grid grid-cols-7 text-center text-[10px] font-medium text-muted-foreground sm:text-xs">
 			{#each weekdays as day (day)}
 				<div>{day}</div>
 			{/each}
 		</div>
 
-		<div class="mt-2 grid grid-cols-7 gap-1 text-center text-sm">
+		<div class="mt-1 grid grid-cols-7 text-center text-xs sm:text-sm">
 			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
 				<div
-					class="flex aspect-square items-center justify-center
+					class="flex h-7 items-center justify-center sm:h-9
 						{day.selected
 							? 'bg-primary text-primary-foreground'
 							: day.currentMonth
@@ -87,13 +87,13 @@
 		</div>
 	</div>
 
-	<div class="bg-card shadow-sm p-4 sm:p-5">
-		<p class="text-sm font-semibold">Available time slots</p>
-		<p class="mt-1 text-xs text-muted-foreground">Thursday, January 15</p>
+	<div>
+		<p class="text-xs font-semibold sm:text-sm">Available times</p>
+		<p class="mt-0.5 text-[10px] text-muted-foreground sm:text-xs">Thursday, January 15</p>
 
-		<div class="mt-4 grid grid-cols-2 gap-2">
+		<div class="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-2 sm:gap-2">
 			{#each timeSlots as slot (slot.time)}
-				<div class="py-2 text-center text-xs sm:text-sm whitespace-nowrap {slot.available ? 'bg-muted' : 'text-muted-foreground line-through opacity-50'}">
+				<div class="py-1.5 text-center text-[10px] whitespace-nowrap sm:py-2 sm:text-sm {slot.available ? 'bg-muted' : 'text-muted-foreground line-through opacity-50'}">
 					{slot.time}
 				</div>
 			{/each}

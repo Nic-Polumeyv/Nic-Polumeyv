@@ -23,14 +23,14 @@
 <!-- Only switching on is animated, so the reset lands at once. -->
 {#snippet node(Icon: typeof Mail, at: number)}
 	<div
-		class="grid size-12 sm:size-16 shrink-0 place-items-center shadow-sm
-			{step >= at ? `bg-primary text-primary-foreground transition-colors duration-300 ${at > 0 ? 'delay-700' : ''}` : 'bg-card text-muted-foreground'}">
-		<Icon class="size-5 sm:size-6" />
+		class="grid size-10 shrink-0 place-items-center sm:size-14
+			{step >= at ? `bg-primary text-primary-foreground transition-colors duration-300 ${at > 0 ? 'delay-700' : ''}` : 'bg-muted text-muted-foreground'}">
+		<Icon class="size-4 sm:size-5" />
 	</div>
 {/snippet}
 
 {#snippet line(at: number, down = false)}
-	<div class="relative bg-muted-foreground/20 {down ? 'mx-auto h-10 sm:h-16 w-0.5' : 'h-0.5 w-10 sm:w-16'}">
+	<div class="relative bg-muted-foreground/20 {down ? 'mx-auto h-6 w-0.5 sm:h-12' : 'h-0.5 w-6 sm:w-12'}">
 		<div
 			class="absolute inset-0 bg-primary {down ? 'origin-top' : 'origin-left'}
 				{step >= at ? `${down ? 'scale-y-100' : 'scale-x-100'} transition-transform duration-700 ease-linear` : down ? 'scale-y-0' : 'scale-x-0'}">
@@ -39,7 +39,7 @@
 {/snippet}
 
 <!-- Every connector is as long as a card is wide, across and down, so the cards sit on an even grid. -->
-<div class="mx-auto grid w-fit grid-cols-[repeat(7,auto)] items-center py-8" inert>
+<div class="mx-auto grid w-fit grid-cols-[repeat(7,auto)] items-center py-2 sm:py-6" inert>
 	{@render node(UserPlus, 0)}
 	{@render line(1)}
 	{@render node(Mail, 1)}

@@ -1,8 +1,5 @@
 <script lang="ts">
 	import * as Card from 'sheer-ui/components/card';
-	import * as Item from 'sheer-ui/components/item';
-	import { Separator } from 'sheer-ui/components/separator';
-	import { Badge } from 'sheer-ui/components/badge';
 	import { Button } from 'sheer-ui/components/button';
 	import { scrollReveal } from 'handful';
 	import MailIcon from '@lucide/svelte/icons/mail';
@@ -65,6 +62,69 @@
 		},
 	];
 
+	const studies = [
+		{
+			name: 'Real Estate',
+			kind: 'Major',
+			areas: [
+				[
+					'Mortgage & Lending',
+					'Mortgage structures, underwriting, loan products, interest rate mechanics, and the secondary mortgage market.',
+				],
+				[
+					'Valuation & Investment',
+					'Commercial appraisal, property analysis, investment underwriting, and real estate financial modeling.',
+				],
+				['Markets & Development', 'Land use, market dynamics, zoning, and the lifecycle of real estate transactions.'],
+			],
+		},
+		{
+			name: 'Finance',
+			kind: 'Major',
+			areas: [
+				[
+					'Consumer & Behavioral Finance',
+					'Consumer science, decision-making theory, and how individual behavior shapes financial markets.',
+				],
+				[
+					'Institutions & Systems',
+					'Financial institutions, banking systems, and the regulatory frameworks that govern capital flow.',
+				],
+				[
+					'Markets & Complexity',
+					'Portfolio theory, risk modeling, derivatives, and the interconnected nature of global markets.',
+				],
+			],
+		},
+		{
+			name: 'Computer Science',
+			kind: 'Minor',
+			areas: [
+				[
+					'Systems Architecture',
+					'Low-level systems design, operating system concepts, hardware-software interaction, and computational theory.',
+				],
+				['Theory & Analysis', 'Data structures, algorithms, discrete mathematics, and computational complexity.'],
+			],
+		},
+		{
+			name: 'Entrepreneurship',
+			kind: 'Certificate',
+			areas: [
+				[
+					'Venture Creation',
+					'Opportunity identification, market validation, business model design, and launching from concept to product.',
+				],
+				[
+					'Funding & Capital',
+					'Venture capital structuring, deal flow, term sheets, fundraising strategy, and early-stage financing.',
+				],
+				['Venture Management', 'Scaling operations, team building, financial planning, and sustaining early growth.'],
+			],
+		},
+	];
+	let study = $state(0);
+
 	// True while the heading plays its entrance; the rest of the hero waits for it.
 	let intro = $state(true);
 </script>
@@ -94,148 +154,88 @@
 				<p class="text-muted-foreground text-base sm:text-lg">Athens, GA</p>
 			</div>
 
-			<Item.Group class="grid! grid-cols-1 2xl:grid-cols-2 gap-6">
-				<Item.Root class="items-start! bg-card shadow-sm">
-					<Item.Content>
-						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Real Estate</div>
-						<Badge variant="secondary">Major</Badge>
-						<Item.Description>Property markets, valuation, investment analysis, and mortgage lending.</Item.Description>
-					</Item.Content>
-					<Separator class="my-0" />
-					<div class="flex basis-full justify-between gap-2 flex-col items-start text-sm text-muted-foreground">
-						<p>
-							<span class="font-medium text-foreground">Mortgage & Lending</span> — Deep expertise in mortgage structures, underwriting, loan
-							products, interest rate mechanics, and the secondary mortgage market.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Valuation & Investment</span> — Commercial appraisal, property analysis, investment underwriting,
-							and real estate financial modeling.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Markets & Development</span> — Land use, market dynamics, zoning, and the lifecycle of
-							real estate transactions.
-						</p>
+			<div class="grid grid-cols-1 md:grid-cols-[18rem_1fr] gap-3 md:gap-6">
+				<div class="grid grid-cols-2 md:grid-cols-1 content-start gap-2">
+				{#each studies as s, i (s.name)}
+					<button
+						type="button"
+						aria-pressed={study === i}
+						onclick={() => (study = i)}
+						class="flex flex-col items-start gap-1 p-3 md:p-4 text-left shadow-sm transition-colors
+							{study === i ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-muted'}">
+						<span class="text-sm font-semibold md:text-lg">{s.name}</span>
+						<span class="text-[10px] uppercase tracking-wider md:text-xs {study === i ? 'opacity-70' : 'text-muted-foreground'}">{s.kind}</span>
+					</button>
+				{/each}
+			</div>
+
+			<!-- Every program sits in the same cell and only the chosen one shows, so the card is always as tall as the
+			     longest and never moves when another is picked. -->
+			<div class="grid bg-card shadow-sm p-5 md:p-8">
+				{#each studies as s, i (s.name)}
+					<div
+						class="col-start-1 row-start-1 space-y-5 transition-opacity duration-300 {study === i ? 'opacity-100' : 'invisible opacity-0'}">
+						{#each s.areas as [title, text] (title)}
+							<div>
+								<p class="mb-1 font-semibold">{title}</p>
+								<p class="text-sm text-muted-foreground">{text}</p>
+							</div>
+						{/each}
 					</div>
-				</Item.Root>
-				<Item.Root class="items-start! bg-card shadow-sm">
-					<Item.Content>
-						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Finance</div>
-						<Badge variant="secondary">Major</Badge>
-						<Item.Description>Financial systems, institutional theory, and the complex dynamics of modern markets.</Item.Description>
-					</Item.Content>
-					<Separator class="my-0" />
-					<div class="flex basis-full justify-between flex-col items-start gap-2 text-sm text-muted-foreground">
-						<p>
-							<span class="font-medium text-foreground">Consumer & Behavioral Finance</span> — Consumer science, decision-making theory, and how
-							individual behavior shapes financial markets.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Institutions & Systems</span> — The structure and mechanics of financial institutions,
-							banking systems, and regulatory frameworks that govern capital flow.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Markets & Complexity</span> — Portfolio theory, risk modeling, derivatives, and navigating
-							the interconnected nature of global financial markets.
-						</p>
-					</div>
-				</Item.Root>
-				<Item.Root class="items-start! bg-card shadow-sm">
-					<Item.Content>
-						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Computer Science</div>
-						<Badge variant="secondary">Minor</Badge>
-						<Item.Description>Low-level programming, systems architecture, and foundational computer science theory.</Item.Description>
-					</Item.Content>
-					<Separator class="my-0" />
-					<div class="flex basis-full justify-between flex-col items-start! gap-2 text-sm text-muted-foreground">
-						<p>
-							<span class="font-medium text-foreground">Systems Architecture</span> — Low-level systems design, operating system concepts, hardware-software
-							interaction, and computational theory.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Theory & Analysis</span> — Data structures, algorithms, discrete mathematics, and computational
-							complexity.
-						</p>
-					</div>
-				</Item.Root>
-				<Item.Root class="items-start! bg-card shadow-sm">
-					<Item.Content>
-						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Entrepreneurship</div>
-						<Badge variant="secondary">Certificate</Badge>
-						<Item.Description
-							>Venture creation, funding strategy, and business operations across the full startup lifecycle.</Item.Description>
-					</Item.Content>
-					<Separator class="my-0" />
-					<div class="flex basis-full justify-between flex-col items-start! gap-2 text-sm text-muted-foreground">
-						<p>
-							<span class="font-medium text-foreground">Venture Creation</span> — Opportunity identification, market validation, business model
-							design, and launching new ventures from concept to product.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Funding & Capital</span> — Venture capital structuring, deal flow, term sheets, and fundraising
-							strategy. Familiarity with angel investing and early-stage financing.
-						</p>
-						<p>
-							<span class="font-medium text-foreground">Venture Management</span> — Scaling operations, team building, financial planning, and
-							sustaining growth through the early stages of a business.
-						</p>
-					</div>
-				</Item.Root>
-			</Item.Group>
+				{/each}
+			</div>
+		</div>
 		</div>
 	</section>
 
 	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto">
-			<div class="mb-4 md:mb-8 text-center md:text-left" {@attach scrollReveal({ y: 40 })}>
-				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">What I Build</h2>
-				<p class="text-muted-foreground text-base sm:text-lg">Scheduling, client management, and workflow automation for businesses.</p>
+			<div class="mb-8 lg:mb-14" {@attach scrollReveal({ y: 40 })}>
+				<h2 class="mb-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">What I Build</h2>
+				<p class="text-sm text-muted-foreground sm:text-base lg:text-lg">Scheduling, client management, and workflow automation for businesses.</p>
 			</div>
 
-			<div class="divide-y">
+			<div class="space-y-4 sm:space-y-6 lg:space-y-8">
 				{#each pillars as feature (feature.title)}
+					<!-- On a phone the picture leads and the words follow; side by side from lg, words first. -->
 					<div
-						class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20 py-12 md:py-16"
+						class="grid grid-cols-1 gap-6 bg-card p-5 shadow-sm sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-12"
 						{@attach scrollReveal({ y: 40 })}>
-						<div class="text-center lg:text-left">
-							<h3 class="mb-2 text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">{feature.title}</h3>
-							<p class="mb-5 text-base text-muted-foreground sm:text-lg">{feature.tagline}</p>
-							<ul class="space-y-2">
-								{#each feature.details as detail (detail)}
-									<li class="text-sm text-muted-foreground">{detail}</li>
-								{/each}
-							</ul>
+						<div class="min-w-0 lg:order-last">
+							<feature.visual />
+						</div>
+
+						<div>
+							<h3 class="text-lg font-bold tracking-tight sm:text-2xl lg:text-3xl">{feature.title}</h3>
+							<p class="mt-1 text-sm text-muted-foreground sm:text-base lg:mt-2 lg:text-lg">{feature.tagline}</p>
+							<p class="mt-3 text-xs text-muted-foreground sm:text-sm lg:mt-5">{feature.details.join(' · ')}</p>
 							{#if feature.project}
-								<div class="mt-6 border-t pt-5">
+								<p class="mt-4 text-xs text-muted-foreground sm:text-sm lg:mt-6">
 									<a
 										href={feature.project.url}
 										target="_blank"
 										rel="noopener"
-										class="inline-flex items-center gap-1.5 font-bold underline decoration-1 underline-offset-4 hover:decoration-2">
-										{feature.project.name}
-										<ArrowUpRightIcon class="size-4" />
+										class="inline-flex items-center gap-1 font-bold text-foreground underline decoration-1 underline-offset-4 hover:decoration-2">
+										{feature.project.name}<ArrowUpRightIcon class="size-3.5" />
 									</a>
-									<p class="mt-1 text-sm text-muted-foreground">{feature.project.note}</p>
-								</div>
+									{feature.project.note}
+								</p>
 							{/if}
-						</div>
-
-						<div class="min-w-0">
-							<feature.visual />
 						</div>
 					</div>
 				{/each}
 
-				<div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 py-12 md:py-16" {@attach scrollReveal({ y: 40 })}>
+				<div class="grid grid-cols-1 gap-6 pt-8 sm:grid-cols-3 sm:gap-8 lg:pt-16" {@attach scrollReveal({ y: 40 })}>
 					{#each alsoBuilt as item (item.title)}
-						<div class="text-center md:text-left">
-							<h3 class="mb-2 text-lg font-bold tracking-tight sm:text-xl">{item.title}</h3>
-							<p class="mb-3 text-sm text-muted-foreground">{item.tagline}</p>
-							<p class="text-xs text-muted-foreground">{item.details.join(' · ')}</p>
+						<div>
+							<h3 class="text-base font-bold tracking-tight sm:text-lg lg:text-xl">{item.title}</h3>
+							<p class="mt-1 text-sm text-muted-foreground">{item.tagline}</p>
+							<p class="mt-2 text-xs text-muted-foreground">{item.details.join(' · ')}</p>
 						</div>
 					{/each}
 				</div>
 
-				<p class="pt-12 md:pt-16 text-center md:text-left text-base text-muted-foreground sm:text-lg" {@attach scrollReveal({ y: 40 })}>
+				<p class="pt-8 text-sm text-muted-foreground sm:text-base lg:pt-16 lg:text-lg" {@attach scrollReveal({ y: 40 })}>
 					Built for <span class="text-foreground">salons, barbershops, law firms, restaurants, clinics, studios,</span> and anyone else
 					who runs on appointments.
 				</p>
@@ -243,26 +243,24 @@
 		</div>
 	</section>
 
-	<section class="border-t grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
+	<section id="connect" class="border-t grid place-items-center px-4 sm:px-6 py-24 md:py-32">
 		<WalkingBorder duration={10}>
-			<Card.Root class="border-transparent w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-center">
+			<Card.Root class="border-transparent gap-8! py-10! md:py-12! text-center">
 				<Card.Header>
-					<Card.Title class="text-2xl! md:text-3xl! lg:text-4xl!">Let's Connect</Card.Title>
-					<Card.Description class="text-sm md:text-base">Follow my work, collaborate, or let's build something together</Card.Description>
-				</Card.Header>
+					<Card.Title class="text-2xl! md:text-3xl! lg:text-4xl!">Let's Connect</Card.Title>				</Card.Header>
 				<Card.Content class="flex flex-wrap justify-center gap-3 sm:gap-4">
-					<Button href="mailto:nic@polumeyv.com" variant="outline" size="icon" class="size-10! md:size-12!"
+					<Button href="mailto:nic@polumeyv.com" variant="secondary" size="icon" class="size-10! md:size-12!"
 						><MailIcon class="size-5 md:size-6" /></Button>
-					<Button href="tel:7625249497" variant="outline" size="icon" class="size-10! md:size-12!"
+					<Button href="tel:7625249497" variant="secondary" size="icon" class="size-10! md:size-12!"
 						><PhoneIcon class="size-5 md:size-6" /></Button>
-					<Button href="sms:7625249497" variant="outline" size="icon" class="size-10! md:size-12!"
+					<Button href="sms:7625249497" variant="secondary" size="icon" class="size-10! md:size-12!"
 						><MessageCircleIcon class="size-5 md:size-6" /></Button>
-					<Button href="https://github.com/Nic-Polumeyv" variant="outline" size="icon" class="size-10! md:size-12!">
+					<Button href="https://github.com/Nic-Polumeyv" variant="secondary" size="icon" class="size-10! md:size-12!">
 						<svg class="size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor"
 							><path
 								d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>
 					</Button>
-					<Button href="https://www.linkedin.com/in/nic-/" variant="outline" size="icon" class="size-10! md:size-12!">
+					<Button href="https://www.linkedin.com/in/nic-/" variant="secondary" size="icon" class="size-10! md:size-12!">
 						<svg class="size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor"
 							><path
 								d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>

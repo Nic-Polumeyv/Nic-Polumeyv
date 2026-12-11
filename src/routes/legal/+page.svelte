@@ -155,6 +155,6 @@ const importantInfo = [
 
 	<div class="flex flex-col items-center gap-3 py-4">
 		<p class="text-muted-foreground">Have questions about our policies?</p>
-		<Button href={resolve('contact')}>Contact Us Directly</Button>
+		<Button href="{resolve('/')}#connect">Contact Us Directly</Button>
 	</div>
 </div>
