@@ -85,7 +85,7 @@
 			visual: WorkflowVisual,
 		},
 		{
-			title: 'AI-Enhanced Recommendations',
+			title: 'AI Integration',
 			tagline: "You don't need more data—you need better decisions.",
 			details: ['Peak time predictions', 'Smart scheduling suggestions', 'Resource optimization'],
 			visual: AIVisual,
@@ -120,7 +120,7 @@
 		</div>
 	</section>
 
-	<section class="border-t bg-muted/60 dark:bg-black/40 px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
+	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto w-full" {@attach scrollReveal({ y: 40 })}>
 			<div class="mb-12 md:mb-16 text-center md:text-left">
 				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">University of Georgia</h2>
@@ -128,10 +128,10 @@
 			</div>
 
 			<Item.Group class="grid! grid-cols-1 2xl:grid-cols-2 gap-6">
-				<Item.Root variant="outline" class="items-start! bg-card">
+				<Item.Root class="items-start! bg-card shadow-sm">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Real Estate</div>
-						<Badge variant="outline">Major</Badge>
+						<Badge variant="secondary">Major</Badge>
 						<Item.Description>Property markets, valuation, investment analysis, and mortgage lending.</Item.Description>
 					</Item.Content>
 					<Separator class="my-0" />
@@ -150,10 +150,10 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start! bg-card">
+				<Item.Root class="items-start! bg-card shadow-sm">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Finance</div>
-						<Badge variant="outline">Major</Badge>
+						<Badge variant="secondary">Major</Badge>
 						<Item.Description>Financial systems, institutional theory, and the complex dynamics of modern markets.</Item.Description>
 					</Item.Content>
 					<Separator class="my-0" />
@@ -172,10 +172,10 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start! bg-card">
+				<Item.Root class="items-start! bg-card shadow-sm">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Computer Science</div>
-						<Badge variant="outline">Minor</Badge>
+						<Badge variant="secondary">Minor</Badge>
 						<Item.Description>Low-level programming, systems architecture, and foundational computer science theory.</Item.Description>
 					</Item.Content>
 					<Separator class="my-0" />
@@ -190,10 +190,10 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start! bg-card">
+				<Item.Root class="items-start! bg-card shadow-sm">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Entrepreneurship</div>
-						<Badge variant="outline">Certificate</Badge>
+						<Badge variant="secondary">Certificate</Badge>
 						<Item.Description
 							>Venture creation, funding strategy, and business operations across the full startup lifecycle.</Item.Description>
 					</Item.Content>
@@ -269,7 +269,7 @@
 					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
 						{#each business as b (b.name)}
 							{const Icon = b.icon}
-							<Item.Root variant="outline" class="p-2! sm:p-3! bg-background">
+							<Item.Root class="p-2! sm:p-3! bg-card shadow-sm">
 								<Item.Media>
 									<Icon class="size-4 sm:size-5 text-primary" />
 								</Item.Media>
@@ -284,9 +284,9 @@
 		</div>
 	</section>
 
-	<section class="border-t bg-muted/60 dark:bg-black/40 grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
+	<section class="border-t grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
 		<WalkingBorder duration={10}>
-			<Card.Root class="w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-center">
+			<Card.Root class="border-transparent w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-center">
 				<Card.Header>
 					<Card.Title class="text-2xl! md:text-3xl! lg:text-4xl!">Let's Connect</Card.Title>
 					<Card.Description class="text-sm md:text-base">Follow my work, collaborate, or let's build something together</Card.Description>

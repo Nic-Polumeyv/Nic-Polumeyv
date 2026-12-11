@@ -2,7 +2,6 @@
 	type TimeSlot = {
 		time: string;
 		available: boolean;
-		selected?: boolean;
 	};
 
 	type CalendarDay = {
@@ -48,31 +47,24 @@
 		{ label: '28', currentMonth: true },
 		{ label: '29', currentMonth: true },
 		{ label: '30', currentMonth: true },
-		{ label: '31', currentMonth: true }
+		{ label: '31', currentMonth: true },
 	];
 
 	const timeSlots: TimeSlot[] = [
-		{ time: '9:00 - 9:40 AM', available: true },
-		{ time: '9:30 - 10:10 AM', available: true },
-		{ time: '10:00 - 10:40 AM', available: false },
-		{ time: '10:30 - 11:10 AM', available: true },
-		{ time: '11:00 - 11:40 AM', available: true },
-		{ time: '11:30 - 12:10 PM', available: false },
-		{ time: '12:00 - 12:40 PM', available: true },
+		{ time: '9:00 AM', available: true },
+		{ time: '9:30 AM', available: true },
+		{ time: '10:00 AM', available: false },
+		{ time: '10:30 AM', available: true },
+		{ time: '11:00 AM', available: true },
+		{ time: '11:30 AM', available: false },
+		{ time: '12:00 PM', available: true },
+		{ time: '12:30 PM', available: true },
 	];
 </script>
 
-<div class="mx-auto flex w-full max-w-sm sm:max-w-none sm:w-fit flex-col sm:flex-row sm:items-start gap-4">
-	<div class="sm:w-72 shrink-0 border bg-card p-4 sm:p-5" inert>
-		<div class="flex items-center justify-between">
-			<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Previous month">
-				-
-			</button>
-			<p class="text-sm font-semibold">January 2026</p>
-			<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Next month">
-				+
-			</button>
-		</div>
+<div class="grid w-full grid-cols-1 sm:grid-cols-[18rem_1fr] gap-4" inert>
+	<div class="bg-card shadow-sm p-4 sm:p-5">
+		<p class="text-sm font-semibold">January 2026</p>
 
 		<div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted-foreground">
 			{#each weekdays as day (day)}
@@ -83,7 +75,7 @@
 		<div class="mt-2 grid grid-cols-7 gap-1 text-center text-sm">
 			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
 				<div
-					class="flex aspect-square items-center justify-center rounded-md
+					class="flex aspect-square items-center justify-center
 						{day.selected
 							? 'bg-primary text-primary-foreground'
 							: day.currentMonth
@@ -95,23 +87,15 @@
 		</div>
 	</div>
 
-	<div class="border bg-card p-4 sm:p-5">
-		<div class="flex items-start justify-between gap-3">
-			<div>
-				<p class="text-sm font-semibold">Available time slots</p>
-				<p class="mt-1 text-xs text-muted-foreground">Thursday, January 15</p>
-			</div>
-		</div>
+	<div class="bg-card shadow-sm p-4 sm:p-5">
+		<p class="text-sm font-semibold">Available time slots</p>
+		<p class="mt-1 text-xs text-muted-foreground">Thursday, January 15</p>
 
-		<div class="mt-4 grid grid-cols-2 sm:grid-cols-1 gap-2">
+		<div class="mt-4 grid grid-cols-2 gap-2">
 			{#each timeSlots as slot (slot.time)}
-				<button
-					type="button"
-					class="rounded-xl border px-2 sm:px-4 py-2 text-xs sm:text-sm whitespace-nowrap transition
-			{slot.available ? 'border-border bg-background hover:border-primary/20 hover:bg-accent/40' : 'border-border/60 bg-muted/30 opacity-50'}"
-					disabled={!slot.available}>
+				<div class="py-2 text-center text-xs sm:text-sm whitespace-nowrap {slot.available ? 'bg-muted' : 'text-muted-foreground line-through opacity-50'}">
 					{slot.time}
-				</button>
+				</div>
 			{/each}
 		</div>
 	</div>

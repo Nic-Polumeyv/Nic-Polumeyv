@@ -2,8 +2,8 @@
 	import User from '@lucide/svelte/icons/user';
 </script>
 
-<div class="border bg-card p-4 sm:p-6 w-full">
-	<div class="flex items-center justify-between mb-5">
+<div class="w-full">
+	<div class="flex items-center justify-between mb-4">
 		<p class="text-sm font-semibold">Client Overview</p>
 		<p class="text-xs text-muted-foreground">17 total</p>
 	</div>
@@ -15,7 +15,7 @@
 			{ status: 'Follow-up', count: 3, color: 'border border-primary', names: ['Chris L.', 'Dana W.'] },
 			{ status: 'Inactive', count: 2, color: 'bg-muted-foreground/30', names: ['Pat G.'] },
 		] as group (group.status)}
-			<div class="rounded-xl bg-muted/30 p-3">
+			<div class="bg-card shadow-sm p-3 sm:p-4">
 				<div class="flex items-center justify-between mb-2">
 					<div class="flex items-center gap-2">
 						<div class="size-2 {group.color}"></div>
@@ -25,13 +25,13 @@
 				</div>
 				<div class="flex flex-wrap gap-2">
 					{#each group.names as name (name)}
-						<div class="flex items-center gap-1.5 rounded-lg bg-background px-2.5 py-1.5">
+						<div class="flex items-center gap-1.5 bg-muted px-2.5 py-1.5">
 							<User class="size-3 text-muted-foreground" />
 							<span class="text-xs text-foreground">{name}</span>
 						</div>
 					{/each}
 					{#if group.count > group.names.length}
-						<div class="flex items-center rounded-lg bg-background px-2.5 py-1.5">
+						<div class="flex items-center bg-muted px-2.5 py-1.5">
 							<span class="text-xs text-muted-foreground">+{group.count - group.names.length}</span>
 						</div>
 					{/if}

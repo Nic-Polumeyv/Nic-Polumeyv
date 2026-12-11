@@ -1,78 +1,80 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
+	import { prefersReducedMotion } from 'svelte/motion';
+
+	const days = ['M', 'T', 'W', 'T', 'F', 'S'];
+	// How busy each afternoon block has been, 0 to 3, by row (block) then column (day); the last two rows are 3–7 PM.
+	const load = [
+		[0, 1, 0, 1, 2, 2],
+		[1, 0, 1, 1, 2, 1],
+		[1, 1, 2, 2, 3, 1],
+		[0, 1, 1, 1, 3, 0],
+	];
+	const shade = [0.12, 0.3, 0.5, 0.7];
+	const peak = (row: number, day: number) => day === 4 && row >= 2;
+	const answer = 'Add a second shift: Fridays 3–7 PM';
+
+	// One pass, in ms, once the card is half on screen: a scan reads the week a column at a time, the peak it predicts
+	// turns solid, and the suggestion types itself out. Then it stays.
+	const perColumn = 300;
+	const scanned = days.length * perColumn;
+	const predict = scanned + 300;
+	const typing = predict + 400;
+	const perChar = 40;
+	const end = typing + answer.length * perChar;
+
+	let t = $state(-1);
+	let now = $derived(prefersReducedMotion.current ? Infinity : t);
+	let typed = $derived(answer.slice(0, Math.max(0, Math.floor((now - typing) / perChar))));
+
+	const play: Attachment<HTMLElement> = (node) => {
+		let frame = 0;
+		const io = new IntersectionObserver(
+			([entry]) => {
+				if (!entry?.isIntersecting) return;
+				io.disconnect();
+				const start = performance.now();
+				const tick = (ms: number) => {
+					t = ms - start;
+					if (t < end) frame = requestAnimationFrame(tick);
+				};
+				frame = requestAnimationFrame(tick);
+			},
+			{ threshold: 0.5 },
+		);
+		io.observe(node);
+		return () => {
+			io.disconnect();
+			cancelAnimationFrame(frame);
+		};
+	};
 </script>
 
-<svg viewBox="0 0 320 240" fill="none" class="w-full">
-	<!-- Raw data: scattered dots with halos -->
-	<circle cx="40" cy="50" r="10" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="40" cy="50" r="4" class="fill-muted-foreground" opacity="0.35" />
-	<circle cx="25" cy="90" r="14" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="25" cy="90" r="6" class="fill-muted-foreground" opacity="0.3" />
-	<circle cx="55" cy="130" r="8" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="55" cy="130" r="3" class="fill-muted-foreground" opacity="0.4" />
-	<circle cx="35" cy="170" r="12" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="35" cy="170" r="5" class="fill-muted-foreground" opacity="0.25" />
-	<circle cx="60" cy="75" r="8" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="60" cy="75" r="3.5" class="fill-muted-foreground" opacity="0.35" />
-	<circle cx="50" cy="195" r="10" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="50" cy="195" r="4" class="fill-muted-foreground" opacity="0.3" />
-	<circle cx="70" cy="160" r="6" class="fill-muted-foreground" opacity="0.05" />
-	<circle cx="70" cy="160" r="2.5" class="fill-muted-foreground" opacity="0.35" />
+<div class="mx-auto w-fit bg-card shadow-sm p-5" inert {@attach play}>
+	<div class="grid grid-cols-[repeat(6,1.5rem)] gap-1 text-center text-[10px] text-muted-foreground">
+		{#each days as day, d (d)}
+			<span>{day}</span>
+		{/each}
+	</div>
 
-	<!-- Convergence curves: raw → center -->
-	<path d="M40 50 Q100 80 150 115" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M25 90 Q90 100 150 118" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M55 130 Q110 125 150 120" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M35 170 Q100 150 150 122" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M60 75 Q110 90 150 116" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M50 195 Q110 170 150 124" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
-	<path d="M70 160 Q115 140 150 121" class="stroke-muted-foreground" stroke-width="0.75" opacity="0.15" />
+	<div class="relative mt-2 grid grid-cols-[repeat(6,1.5rem)] gap-1">
+		{#each load as row, r (r)}
+			{#each row as level, d (d)}
+				<div class="relative size-6 bg-muted">
+					<div
+						class="absolute inset-0 bg-foreground transition-opacity duration-300"
+						style:opacity={peak(r, d) && now >= predict ? 1 : now >= d * perColumn ? shade[level] : 0}>
+					</div>
+				</div>
+			{/each}
+		{/each}
+		<div
+			class="absolute inset-y-0 w-px bg-foreground transition-opacity duration-300 {now >= 0 && now < scanned ? 'opacity-100' : 'opacity-0'}"
+			style:left="{Math.min(Math.max(now, 0) / scanned, 1) * 100}%">
+		</div>
+	</div>
 
-	<!-- Center focal point -->
-	<circle cx="160" cy="120" r="22" class="fill-primary" opacity="0.05" />
-	<circle cx="160" cy="120" r="12" class="fill-primary" opacity="0.25" />
-	<circle cx="160" cy="120" r="5" class="fill-primary" opacity="0.9" />
-
-	<!-- Output curves -->
-	<path d="M170 112 Q200 80 248 60" class="stroke-primary output-flow" stroke-width="1.5" opacity="0.4" fill="none" />
-	<path d="M172 120 Q200 120 248 120" class="stroke-primary output-flow" stroke-width="1.5" opacity="0.4" fill="none" />
-	<path d="M170 128 Q200 160 248 180" class="stroke-primary output-flow" stroke-width="1.5" opacity="0.4" fill="none" />
-
-	<!-- Output nodes -->
-	<circle cx="248" cy="60" r="8" class="fill-primary" opacity="0.08" />
-	<circle cx="248" cy="60" r="6" class="fill-primary" opacity="0.6" />
-	<circle cx="248" cy="60" r="2.5" class="fill-primary-foreground" opacity="0.9" />
-
-	<circle cx="248" cy="120" r="8" class="fill-primary" opacity="0.08" />
-	<circle cx="248" cy="120" r="6" class="fill-primary" opacity="0.6" />
-	<circle cx="248" cy="120" r="2.5" class="fill-primary-foreground" opacity="0.9" />
-
-	<circle cx="248" cy="180" r="8" class="fill-primary" opacity="0.08" />
-	<circle cx="248" cy="180" r="6" class="fill-primary" opacity="0.6" />
-	<circle cx="248" cy="180" r="2.5" class="fill-primary-foreground" opacity="0.9" />
-
-	<!-- Output labels -->
-	<rect x="264" y="54" width="36" height="4" class="fill-primary" opacity="0.35" />
-	<rect x="264" y="61" width="24" height="3" class="fill-muted-foreground" opacity="0.2" />
-
-	<rect x="264" y="114" width="32" height="4" class="fill-primary" opacity="0.35" />
-	<rect x="264" y="121" width="28" height="3" class="fill-muted-foreground" opacity="0.2" />
-
-	<rect x="264" y="174" width="40" height="4" class="fill-primary" opacity="0.35" />
-	<rect x="264" y="181" width="20" height="3" class="fill-muted-foreground" opacity="0.2" />
-</svg>
-
-<style>
-	.output-flow {
-		stroke-dasharray: 12 8;
-		stroke-dashoffset: 20;
-		animation: flow 3s ease-in-out infinite;
-	}
-	@keyframes flow {
-		0% {
-			stroke-dashoffset: 20;
-		}
-		100% {
-			stroke-dashoffset: -20;
-		}
-	}
-</style>
+	<p class="mt-4 min-h-[2lh] max-w-[10.5rem] text-xs">
+		{typed}{#if now >= typing}<span class="ml-px inline-block h-[1em] w-[0.55em] translate-y-[0.15em] bg-foreground animate-pulse"></span>{/if}
+	</p>
+</div>
