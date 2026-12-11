@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'sheer-ui/styles';
+@source '../../node_modules/@polumeyv/kit/src/app.html';
 @source '../../node_modules/sheer-ui/dist/blocks';
 @source '../../node_modules/sheer-ui/dist/components/badge';
 @source '../../node_modules/sheer-ui/dist/components/button';

@@ -6,7 +6,6 @@ import { defineConfig, searchForWorkspaceRoot } from 'vite';
 
 export default defineConfig({
 	css: { lightningcss: { errorRecovery: true } },
-	envDir: '../../../',
 	plugins: [
 		tailwindcss(),
 		sveltekit({
