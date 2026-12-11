@@ -57,25 +57,24 @@
 		{ time: '10:30 AM', available: true },
 		{ time: '11:00 AM', available: true },
 		{ time: '11:30 AM', available: false },
-		{ time: '12:00 PM', available: true },
-		{ time: '12:30 PM', available: true },
 	];
 </script>
 
-<div class="grid w-full grid-cols-1 gap-5 sm:grid-cols-[16rem_1fr] sm:gap-8" inert>
-	<div>
+<!-- Sized by its cells, not the space it gets, so the pair stays side by side and compact at every width. -->
+<div class="mx-auto flex w-fit gap-2 sm:gap-4" inert>
+	<div class="border p-2.5 sm:p-4">
 		<p class="text-xs font-semibold sm:text-sm">January 2026</p>
 
-		<div class="mt-3 grid grid-cols-7 text-center text-[10px] font-medium text-muted-foreground sm:text-xs">
+		<div class="mt-3 grid grid-cols-[repeat(7,--spacing(6.5))] text-center text-[10px] font-medium text-muted-foreground sm:grid-cols-[repeat(7,--spacing(9))] sm:text-xs">
 			{#each weekdays as day (day)}
 				<div>{day}</div>
 			{/each}
 		</div>
 
-		<div class="mt-1 grid grid-cols-7 text-center text-xs sm:text-sm">
+		<div class="mt-1 grid grid-cols-[repeat(7,--spacing(6.5))] text-center text-[11px] sm:grid-cols-[repeat(7,--spacing(9))] sm:text-sm">
 			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
 				<div
-					class="flex h-7 items-center justify-center sm:h-9
+					class="flex h-6.5 items-center justify-center sm:h-9
 						{day.selected
 							? 'bg-primary text-primary-foreground'
 							: day.currentMonth
@@ -87,13 +86,13 @@
 		</div>
 	</div>
 
-	<div>
-		<p class="text-xs font-semibold sm:text-sm">Available times</p>
-		<p class="mt-0.5 text-[10px] text-muted-foreground sm:text-xs">Thursday, January 15</p>
+	<div class="border p-2.5 sm:p-4">
+		<p class="text-xs font-semibold whitespace-nowrap sm:text-sm">Open times</p>
+		<p class="mt-0.5 text-[10px] text-muted-foreground sm:text-xs">Thu, Jan 15</p>
 
-		<div class="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-2 sm:gap-2">
+		<div class="mt-3 grid gap-1">
 			{#each timeSlots as slot (slot.time)}
-				<div class="py-1.5 text-center text-[10px] whitespace-nowrap sm:py-2 sm:text-sm {slot.available ? 'bg-muted' : 'text-muted-foreground line-through opacity-50'}">
+				<div class="px-2 py-1 text-center text-[10px] whitespace-nowrap sm:px-4 sm:text-sm {slot.available ? 'bg-muted' : 'text-muted-foreground opacity-50'}">
 					{slot.time}
 				</div>
 			{/each}
