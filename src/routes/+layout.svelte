@@ -5,11 +5,6 @@
 	import { initTheme } from 'sheer-ui/components/theme-toggle';
 	import { Footer } from 'sheer-ui/blocks';
 
-	const navLinks = [
-		{ label: 'Nic', href: resolve('nic') },
-		{ label: 'Contact', href: resolve('contact') },
-	];
-
 	const legalLinks = [
 		{ label: 'Privacy', href: resolve('legal/privacy') },
 		{ label: 'Terms', href: resolve('legal/terms') },
@@ -33,5 +28,5 @@
 
 <div class="bg-background flex flex-col">
 	{@render children()}
-	<Footer {navLinks} {legalLinks} />
+	<Footer {legalLinks} />
 </div>

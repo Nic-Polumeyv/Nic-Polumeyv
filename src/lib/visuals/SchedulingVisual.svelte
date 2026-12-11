@@ -2,7 +2,6 @@
 	type TimeSlot = {
 		time: string;
 		available: boolean;
-		selected?: boolean;
 	};
 
 	type CalendarDay = {
@@ -48,74 +47,54 @@
 		{ label: '28', currentMonth: true },
 		{ label: '29', currentMonth: true },
 		{ label: '30', currentMonth: true },
-		{ label: '31', currentMonth: true }
+		{ label: '31', currentMonth: true },
 	];
 
 	const timeSlots: TimeSlot[] = [
-		{ time: '9:00 - 9:40 AM', available: true },
-		{ time: '9:30 - 10:10 AM', available: true },
-		{ time: '10:00 - 10:40 AM', available: false },
-		{ time: '10:30 - 11:10 AM', available: true },
-		{ time: '11:00 - 11:40 AM', available: true },
-		{ time: '11:30 - 12:10 PM', available: false },
-		{ time: '12:00 - 12:40 PM', available: true },
+		{ time: '9:00 AM', available: true },
+		{ time: '9:30 AM', available: true },
+		{ time: '10:00 AM', available: false },
+		{ time: '10:30 AM', available: true },
+		{ time: '11:00 AM', available: true },
+		{ time: '11:30 AM', available: false },
 	];
 </script>
 
-<div class="mx-auto grid w-full max-w-4xl grid-cols-1 sm:grid-cols-2 gap-4">
-	<div class="flex items-center justify-center rounded-2xl bg-card p-4 sm:p-5 shadow-sm min-h-85" inert>
-		<div class="w-full max-w-80 rounded-xl border bg-background p-4">
-			<div class="flex items-center justify-between">
-				<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Previous month">
-					-
-				</button>
-				<p class="text-sm font-semibold">January 2026</p>
-				<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Next month">
-					+
-				</button>
-			</div>
+<!-- Sized by its cells, not the space it gets, so the pair stays side by side and compact; it needs about 290px. -->
+<div class="mx-auto flex w-fit gap-2 sm:gap-4" inert>
+	<div class="border p-2.5 sm:p-4">
+		<p class="text-xs font-semibold sm:text-sm">January 2026</p>
 
-			<div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted-foreground">
-				{#each weekdays as day}
-					<div>{day}</div>
-				{/each}
-			</div>
+		<div class="mt-3 grid grid-cols-[repeat(7,--spacing(6))] text-center text-[10px] font-medium text-muted-foreground sm:grid-cols-[repeat(7,--spacing(9))] sm:text-xs">
+			{#each weekdays as day (day)}
+				<div>{day}</div>
+			{/each}
+		</div>
 
-			<div class="mt-2 grid grid-cols-7 gap-1 text-center text-sm">
-				{#each calendarDays as day}
-					<div
-						class="flex aspect-square items-center justify-center rounded-md
-							{day.selected
-								? 'bg-primary text-primary-foreground'
-								: day.currentMonth
-									? 'text-foreground'
-									: 'text-muted-foreground/40'}">
-						{day.label}
-					</div>
-				{/each}
-			</div>
+		<div class="mt-1 grid grid-cols-[repeat(7,--spacing(6))] text-center text-[11px] sm:grid-cols-[repeat(7,--spacing(9))] sm:text-sm">
+			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
+				<div
+					class="flex h-6 items-center justify-center sm:h-9
+						{day.selected
+							? 'bg-primary text-primary-foreground'
+							: day.currentMonth
+								? 'text-foreground'
+								: 'text-muted-foreground/40'}">
+					{day.label}
+				</div>
+			{/each}
 		</div>
 	</div>
 
-	<div class="rounded-2xl bg-card p-4 sm:p-5 shadow-sm min-h-85">
-		<div class="flex items-start justify-between gap-3">
-			<div>
-				<p class="text-sm font-semibold">Available time slots</p>
-				<p class="mt-1 text-xs text-muted-foreground">Thursday, January 15</p>
-			</div>
-		</div>
+	<div class="border p-2.5 sm:p-4">
+		<p class="text-xs font-semibold whitespace-nowrap sm:text-sm">Open times</p>
+		<p class="mt-0.5 text-[10px] text-muted-foreground sm:text-xs">Thu, Jan 15</p>
 
-		<div class="mt-5 grid grid-cols-2 gap-2">
+		<div class="mt-3 grid gap-1">
 			{#each timeSlots as slot (slot.time)}
-				<button
-					type="button"
-					class="flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition
-			{slot.available ? 'border-border bg-background hover:border-primary/20 hover:bg-accent/40' : 'border-border/60 bg-muted/30 opacity-50'}"
-					disabled={!slot.available}>
-					<div class="flex items-center justify-center mx-auto text-sm gap-3">
-						{slot.time}
-					</div>
-				</button>
+				<div class="px-2 py-1 text-center text-[10px] whitespace-nowrap sm:px-4 sm:text-sm {slot.available ? 'bg-muted' : 'text-muted-foreground opacity-50'}">
+					{slot.time}
+				</div>
 			{/each}
 		</div>
 	</div>
