@@ -63,7 +63,7 @@
 </script>
 
 <div class="mx-auto flex w-full max-w-sm sm:max-w-none sm:w-fit flex-col sm:flex-row sm:items-start gap-4">
-	<div class="sm:w-72 shrink-0 rounded-2xl bg-card p-4 sm:p-5 shadow-sm" inert>
+	<div class="sm:w-72 shrink-0 border bg-card p-4 sm:p-5" inert>
 		<div class="flex items-center justify-between">
 			<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Previous month">
 				-
@@ -95,7 +95,7 @@
 		</div>
 	</div>
 
-	<div class="rounded-2xl bg-card p-4 sm:p-5 shadow-sm">
+	<div class="border bg-card p-4 sm:p-5">
 		<div class="flex items-start justify-between gap-3">
 			<div>
 				<p class="text-sm font-semibold">Available time slots</p>

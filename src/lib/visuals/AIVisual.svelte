@@ -37,27 +37,27 @@
 	<path d="M172 120 Q200 120 248 120" class="stroke-primary output-flow" stroke-width="1.5" opacity="0.4" fill="none" />
 	<path d="M170 128 Q200 160 248 180" class="stroke-primary output-flow" stroke-width="1.5" opacity="0.4" fill="none" />
 
-	<!-- Output nodes (emerald = resolved/organized) -->
-	<circle cx="248" cy="60" r="8" class="fill-emerald-500" opacity="0.08" />
-	<circle cx="248" cy="60" r="6" class="fill-emerald-500" opacity="0.6" />
+	<!-- Output nodes -->
+	<circle cx="248" cy="60" r="8" class="fill-primary" opacity="0.08" />
+	<circle cx="248" cy="60" r="6" class="fill-primary" opacity="0.6" />
 	<circle cx="248" cy="60" r="2.5" class="fill-primary-foreground" opacity="0.9" />
 
-	<circle cx="248" cy="120" r="8" class="fill-emerald-500" opacity="0.08" />
-	<circle cx="248" cy="120" r="6" class="fill-emerald-500" opacity="0.6" />
+	<circle cx="248" cy="120" r="8" class="fill-primary" opacity="0.08" />
+	<circle cx="248" cy="120" r="6" class="fill-primary" opacity="0.6" />
 	<circle cx="248" cy="120" r="2.5" class="fill-primary-foreground" opacity="0.9" />
 
-	<circle cx="248" cy="180" r="8" class="fill-emerald-500" opacity="0.08" />
-	<circle cx="248" cy="180" r="6" class="fill-emerald-500" opacity="0.6" />
+	<circle cx="248" cy="180" r="8" class="fill-primary" opacity="0.08" />
+	<circle cx="248" cy="180" r="6" class="fill-primary" opacity="0.6" />
 	<circle cx="248" cy="180" r="2.5" class="fill-primary-foreground" opacity="0.9" />
 
 	<!-- Output labels -->
-	<rect x="264" y="54" width="36" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="54" width="36" height="4" class="fill-primary" opacity="0.35" />
 	<rect x="264" y="61" width="24" height="3" class="fill-muted-foreground" opacity="0.2" />
 
-	<rect x="264" y="114" width="32" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="114" width="32" height="4" class="fill-primary" opacity="0.35" />
 	<rect x="264" y="121" width="28" height="3" class="fill-muted-foreground" opacity="0.2" />
 
-	<rect x="264" y="174" width="40" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="174" width="40" height="4" class="fill-primary" opacity="0.35" />
 	<rect x="264" y="181" width="20" height="3" class="fill-muted-foreground" opacity="0.2" />
 </svg>
 

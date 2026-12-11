@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { getTheme } from 'sheer-ui/components/theme-toggle';
-
 	import * as Card from 'sheer-ui/components/card';
 	import * as Item from 'sheer-ui/components/item';
 	import { Separator } from 'sheer-ui/components/separator';
@@ -10,7 +8,7 @@
 	import MailIcon from '@lucide/svelte/icons/mail';
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
-	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
 	import Scale from '@lucide/svelte/icons/scale';
 	import Scissors from '@lucide/svelte/icons/scissors';
 	import UtensilsCrossed from '@lucide/svelte/icons/utensils-crossed';
@@ -23,7 +21,6 @@
 	import Home from '@lucide/svelte/icons/home';
 	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
-	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
 	import SchedulingVisual from '#lib/visuals/SchedulingVisual.svelte';
 	import ClientManagementVisual from '#lib/visuals/ClientManagementVisual.svelte';
 	import DashboardVisual from '#lib/visuals/DashboardVisual.svelte';
@@ -58,12 +55,22 @@
 			tagline: "You run your business. We'll run your calendar.",
 			details: ['Tailored to your exact workflow', 'Smart booking rules', 'Automated reminders'],
 			visual: SchedulingVisual,
+			project: {
+				name: 'Crescuts',
+				url: 'https://crescuts.com',
+				note: 'Runs on this: clients book online, professionals run their day from one calendar.',
+			},
 		},
 		{
 			title: 'Automated Client Management',
 			tagline: 'Less chasing. More serving.',
 			details: ['Smart reminders & follow-ups', 'Client preference tracking', 'Communication history'],
 			visual: ClientManagementVisual,
+			project: {
+				name: 'Cresends',
+				url: 'https://cresends.com',
+				note: 'The messaging side: keeping in touch with clients, in real time.',
+			},
 		},
 		{
 			title: 'Custom Dashboards & Reporting',
@@ -89,53 +96,10 @@
 			details: ['Multi-role management', 'Group class coordination', 'Cross-location sync'],
 			visual: MultiTeamVisual,
 		},
-	] as const;
-
-	const theme = getTheme();
-	let isDarkMode = $derived(theme.current !== 'light');
-
-	const projects = [
-		{
-			title: 'Polumeyv',
-			tagline: 'Professional booking platform',
-			description:
-				'A full-featured booking and management platform for service businesses. Customers can browse services, book appointments, and manage their profiles while professionals get powerful scheduling and client management tools.',
-			url: 'https://polumeyv.com',
-			imgLight: '/projects/crescuts-light.png',
-			imgDark: '/projects/crescuts-dark.png',
-			tech: ['SvelteKit', 'TypeScript', 'Tailwind', 'AWS', 'PostgreSQL', 'Stripe'],
-		},
-		{
-			title: 'Cresends',
-			tagline: 'Digital messaging service',
-			description:
-				'A modern messaging platform designed for seamless digital communication. Features real-time messaging, media sharing, and an intuitive interface for connecting people effortlessly.',
-			url: 'https://cresends.com',
-			imgLight: '/projects/cresends-light.png',
-			imgDark: '/projects/cresends-dark.png',
-			tech: ['SvelteKit', 'TypeScript', 'Tailwind', 'WebSockets', 'Node.js', 'S3'],
-		},
-		{
-			title: 'MA-21',
-			tagline: 'Creative agency website',
-			description:
-				'A sleek portfolio and agency website showcasing creative work. Built with attention to design detail, smooth animations, and a focus on presenting visual content beautifully.',
-			url: 'https://ma-21.com',
-			imgLight: '/projects/ma21-light.png',
-			imgDark: '/projects/ma21-dark.png',
-			tech: ['Svelte', 'GSAP', 'Tailwind', 'Figma'],
-		},
 	];
-	let selectedProject: (typeof projects)[number] | null = $state(null);
-	let panelOpen = $state(false);
 
 	// True while the heading plays its entrance; the rest of the hero waits for it.
 	let intro = $state(true);
-
-	function openProject(project: (typeof projects)[number]) {
-		selectedProject = project;
-		panelOpen = true;
-	}
 </script>
 
 <svelte:head>
@@ -159,12 +123,12 @@
 	<section class="border-t bg-muted/60 dark:bg-black/40 px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto w-full" {@attach scrollReveal({ y: 40 })}>
 			<div class="mb-12 md:mb-16 text-center md:text-left">
-				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2 text-[#BA0C2F]">University of Georgia</h2>
+				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">University of Georgia</h2>
 				<p class="text-muted-foreground text-base sm:text-lg">Athens, GA</p>
 			</div>
 
 			<Item.Group class="grid! grid-cols-1 2xl:grid-cols-2 gap-6">
-				<Item.Root variant="outline" class="items-start!">
+				<Item.Root variant="outline" class="items-start! bg-card">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Real Estate</div>
 						<Badge variant="outline">Major</Badge>
@@ -186,7 +150,7 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start!">
+				<Item.Root variant="outline" class="items-start! bg-card">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Finance</div>
 						<Badge variant="outline">Major</Badge>
@@ -208,7 +172,7 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start!">
+				<Item.Root variant="outline" class="items-start! bg-card">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Computer Science</div>
 						<Badge variant="outline">Minor</Badge>
@@ -226,7 +190,7 @@
 						</p>
 					</div>
 				</Item.Root>
-				<Item.Root variant="outline" class="items-start!">
+				<Item.Root variant="outline" class="items-start! bg-card">
 					<Item.Content>
 						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Entrepreneurship</div>
 						<Badge variant="outline">Certificate</Badge>
@@ -254,54 +218,6 @@
 	</section>
 
 	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
-		<div class="max-w-6xl 2xl:max-w-384 mx-auto" {@attach scrollReveal({ y: 40 })}>
-			<div class="mb-12 md:mb-16 text-center md:text-left">
-				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Projects</h2>
-			</div>
-
-			<div class="space-y-8">
-				{#each projects as p, i (p.title)}
-					<Card.Root
-						class="overflow-hidden py-0! cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all"
-						onclick={() => openProject(p)}>
-						<div class="grid grid-cols-1 md:grid-cols-2">
-							<div class="aspect-video md:aspect-auto">
-								<img src={isDarkMode ? p.imgDark : p.imgLight} alt={p.title} class="w-full h-full object-cover object-top" />
-							</div>
-							<div class="flex flex-col gap-6 py-6">
-								<Card.Header>
-									<span class="text-muted-foreground font-mono text-sm">0{i + 1}</span>
-									<Card.Title class="text-2xl! md:text-3xl!">{p.title}</Card.Title>
-									<Card.Description class="text-base!">{p.tagline}</Card.Description>
-								</Card.Header>
-								<Card.Content class="flex-1">
-									<p class="text-muted-foreground leading-relaxed mb-4">{p.description}</p>
-									<div class="flex flex-wrap gap-2">
-										{#each p.tech as t (t)}
-											<Badge variant="outline">{t}</Badge>
-										{/each}
-									</div>
-								</Card.Content>
-								<Card.Footer>
-									<Button
-										href={p.url}
-										target="_blank"
-										rel="noopener"
-										variant="outline"
-										class="gap-2!"
-										onclick={(e: MouseEvent) => e.stopPropagation()}>
-										Visit Site <ArrowRightIcon class="size-4" />
-									</Button>
-								</Card.Footer>
-							</div>
-						</div>
-					</Card.Root>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<section class="border-t bg-muted/60 dark:bg-black/40 px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto">
 			<div class="mb-4 md:mb-8 text-center md:text-left" {@attach scrollReveal({ y: 40 })}>
 				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">What I Build</h2>
@@ -321,6 +237,19 @@
 									<li class="text-sm text-muted-foreground">{detail}</li>
 								{/each}
 							</ul>
+							{#if feature.project}
+								<div class="mt-6 border-t pt-5">
+									<a
+										href={feature.project.url}
+										target="_blank"
+										rel="noopener"
+										class="inline-flex items-center gap-1.5 font-bold underline decoration-1 underline-offset-4 hover:decoration-2">
+										{feature.project.name}
+										<ArrowUpRightIcon class="size-4" />
+									</a>
+									<p class="mt-1 text-sm text-muted-foreground">{feature.project.note}</p>
+								</div>
+							{/if}
 						</div>
 
 						<div class="min-w-0">
@@ -355,7 +284,7 @@
 		</div>
 	</section>
 
-	<section class="border-t grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
+	<section class="border-t bg-muted/60 dark:bg-black/40 grid place-items-center px-4 sm:px-6 py-20 sm:py-24 md:py-32">
 		<WalkingBorder duration={10}>
 			<Card.Root class="w-full max-w-md md:max-w-lg lg:max-w-xl xl:max-w-2xl text-center">
 				<Card.Header>
@@ -383,6 +312,4 @@
 			</Card.Root>
 		</WalkingBorder>
 	</section>
-
-	<ProjectPanel project={selectedProject} bind:open={panelOpen} />
 </main>

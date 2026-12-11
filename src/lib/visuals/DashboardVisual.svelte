@@ -2,7 +2,7 @@
 	import TrendingUp from '@lucide/svelte/icons/trending-up';
 </script>
 
-<div class="rounded-2xl bg-card p-4 sm:p-6 shadow-sm w-full space-y-4 sm:space-y-5">
+<div class="border bg-card p-4 sm:p-6 w-full space-y-4 sm:space-y-5">
 	<!-- Metrics -->
 	<div class="grid grid-cols-3 gap-3">
 		{#each [{ label: 'Revenue', value: '$12,400', delta: '+18%', up: true }, { label: 'Bookings', value: '142', delta: '+7%', up: true }, { label: 'Retention', value: '89%', delta: '+2%', up: false }] as metric (metric.label)}
@@ -10,9 +10,9 @@
 				<p class="text-xs text-muted-foreground mb-1 truncate">{metric.label}</p>
 				<p class="text-base sm:text-xl font-bold">{metric.value}</p>
 				<div class="mt-2 flex items-center gap-1">
-					<span class="text-xs font-medium {metric.up ? 'text-emerald-600' : 'text-muted-foreground'}">{metric.delta}</span>
+					<span class="text-xs font-medium {metric.up ? 'text-foreground' : 'text-muted-foreground'}">{metric.delta}</span>
 					{#if metric.up}
-						<TrendingUp class="size-3 text-emerald-600" />
+						<TrendingUp class="size-3 text-foreground" />
 					{/if}
 				</div>
 			</div>

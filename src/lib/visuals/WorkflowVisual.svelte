@@ -7,18 +7,18 @@
 	<line x1="50" y1="30" x2="50" y2="230" class="stroke-muted-foreground" stroke-width="0.5" opacity="0.15" />
 
 	<!-- ===== Step 1: Complete ===== -->
-	<circle cx="50" cy="35" r="10" class="fill-emerald-500" opacity="0.1" />
-	<circle cx="50" cy="35" r="6" class="fill-emerald-500" opacity="0.25" />
-	<path d="M46 35 L49 38 L54 32" class="stroke-emerald-500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+	<circle cx="50" cy="35" r="10" class="fill-primary" opacity="0.1" />
+	<circle cx="50" cy="35" r="6" class="fill-primary" opacity="0.25" />
+	<path d="M46 35 L49 38 L54 32" class="stroke-primary" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 	<text x="70" y="33" class="fill-foreground" font-size="9" font-weight="600">New client signs up</text>
 	<text x="70" y="43" class="fill-muted-foreground" font-size="6.5" opacity="0.6">Trigger</text>
 
-	<line x1="50" y1="45" x2="50" y2="75" class="stroke-emerald-500" stroke-width="1.5" opacity="0.25" />
+	<line x1="50" y1="45" x2="50" y2="75" class="stroke-primary" stroke-width="1.5" opacity="0.25" />
 
 	<!-- ===== Step 2: Complete ===== -->
-	<circle cx="50" cy="85" r="10" class="fill-emerald-500" opacity="0.1" />
-	<circle cx="50" cy="85" r="6" class="fill-emerald-500" opacity="0.25" />
-	<path d="M46 85 L49 88 L54 82" class="stroke-emerald-500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+	<circle cx="50" cy="85" r="10" class="fill-primary" opacity="0.1" />
+	<circle cx="50" cy="85" r="6" class="fill-primary" opacity="0.25" />
+	<path d="M46 85 L49 88 L54 82" class="stroke-primary" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 	<text x="70" y="83" class="fill-foreground" font-size="9" font-weight="600">Send welcome email</text>
 	<text x="70" y="93" class="fill-muted-foreground" font-size="6.5" opacity="0.6">Instant · Auto</text>
 
@@ -35,7 +35,7 @@
 	</g>
 	<line x1="60" y1="86" x2="180" y2="86" class="stroke-muted-foreground" stroke-width="0.5" opacity="0.12" />
 
-	<line x1="50" y1="95" x2="50" y2="125" class="stroke-emerald-500" stroke-width="1.5" opacity="0.2" />
+	<line x1="50" y1="95" x2="50" y2="125" class="stroke-primary" stroke-width="1.5" opacity="0.2" />
 
 	<!-- ===== Step 3: Active ===== -->
 	<circle cx="50" cy="135" r="10" class="fill-primary" opacity="0.1" />
