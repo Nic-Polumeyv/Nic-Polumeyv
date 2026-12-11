@@ -8,7 +8,6 @@
 	import { Badge } from 'sheer-ui/components/badge';
 	import { Button } from 'sheer-ui/components/button';
 	import { scrollReveal } from 'handful';
-	import MorphingText from '#lib/components/morphing-text.svelte';
 	import MailIcon from '@lucide/svelte/icons/mail';
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
@@ -17,25 +16,12 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import Particles from '#lib/components/Particles.svelte';
 	import Aurora from '#lib/components/Aurora.svelte';
+	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
 
 	const theme = getTheme();
 	let isDarkMode = $derived(theme.current !== 'light');
-
-	// Aurora fades to half immediately on mode switch, then fully out after colors morph
-	let auroraOpacity = $state(1);
-	$effect(() => {
-		if (isDarkMode) {
-			auroraOpacity = 0.3;
-			const t = setTimeout(() => {
-				auroraOpacity = 0;
-			}, 800);
-			return () => clearTimeout(t);
-		} else {
-			auroraOpacity = 1;
-		}
-	});
 
 	const projects = [
 		{
@@ -72,48 +58,13 @@
 	let selectedProject: (typeof projects)[number] | null = $state(null);
 	let panelOpen = $state(false);
 
+	// True while the heading plays its entrance; the rest of the hero waits for it.
+	let intro = $state(true);
+
 	function openProject(project: (typeof projects)[number]) {
 		selectedProject = project;
 		panelOpen = true;
 	}
-
-	// Intro sequence steps
-	type Step = 'entering' | 'greeting' | 'morphing' | 'revealing';
-	let step = $state<Step>('entering');
-	let wordsRevealed = $state(0);
-
-	// Step 0: Words slide up one by one, then transition to greeting
-	$effect(() => {
-		if (step === 'entering') {
-			const t1 = setTimeout(() => {
-				wordsRevealed = 1;
-			}, 200);
-			const t2 = setTimeout(() => {
-				wordsRevealed = 2;
-			}, 500);
-			const t3 = setTimeout(() => {
-				step = 'greeting';
-			}, 1000);
-			return () => {
-				clearTimeout(t1);
-				clearTimeout(t2);
-				clearTimeout(t3);
-			};
-		}
-	});
-
-	// Step 1: "Hey there" fully visible, after a beat → morph
-	$effect(() => {
-		if (step === 'greeting') {
-			const t = setTimeout(() => {
-				step = 'morphing';
-			}, 300);
-			return () => clearTimeout(t);
-		}
-	});
-
-	// Step 2: Morph "Hey there" → "I'm Nic," then reveal; the roles stagger in on their transition delays
-	const isRevealed = $derived(step === 'revealing');
 </script>
 
 <svelte:head>
@@ -123,84 +74,24 @@
 <main class="text-foreground">
 	<!-- svh, not vh: on a phone vh is the viewport with the browser bars hidden, so a vh hero puts its lower half under them.
 	     overflow-x-clip, not hidden: hidden turns the other axis to auto, and a nested scroller is what iOS locks onto. -->
-	<section class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0 -mt-16">
-		<div class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-800" class:opacity-0={!isDarkMode}>
-			<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
+	<!-- Each piece's own classes are the finished page; its `intro:` classes are where it waits while the entrance plays,
+	     and its delay is how long after the entrance it follows. -->
+	<section
+		data-intro={intro ? '' : undefined}
+		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0">
+		<div class="absolute inset-0 z-0 transition-opacity duration-1000 intro:opacity-0">
+			<div class="absolute inset-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
+				<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
+			</div>
+			<div class="absolute inset-0 transition-opacity duration-1000 dark:opacity-0">
+				<Aurora />
+			</div>
 		</div>
 
-		<div
-			class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-1000"
-			style="opacity: {step === 'entering' || step === 'greeting' ? 0 : auroraOpacity}">
-			<Aurora />
-		</div>
-
-		<div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
-			<div class="hero-text w-full sm:w-1/2 shrink-0 transition-transform duration-700 ease-in-out" class:revealed={isRevealed}>
-				<div class="flex items-center justify-center sm:justify-start gap-1 mb-4">
-					{#if step === 'entering'}
-						<div class="text-4xl md:text-6xl lg:text-7xl font-black leading-none">
-							<span
-								class="inline-block transition-all duration-500 ease-out {wordsRevealed >= 1
-									? 'opacity-100 translate-y-0'
-									: 'opacity-0 translate-y-4'}">Hey</span>
-							<span
-								class="inline-block transition-all duration-500 ease-out {wordsRevealed >= 2
-									? 'opacity-100 translate-y-0'
-									: 'opacity-0 translate-y-4'}">
-								there!</span>
-						</div>
-					{:else}
-						<MorphingText
-							texts={['Hey there!', "I'm Nic,"]}
-							initialDelay={0.3}
-							morphDuration={1.2}
-							start={step === 'morphing' || step === 'revealing'}
-							onComplete={() => (step = 'revealing')} />
-					{/if}
-				</div>
-
-				<div class="text-muted-foreground text-base sm:text-lg mb-4">
-					<span
-						class="inline-block transition-all duration-400 delay-300 ease-out {isRevealed
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">Software Engineer</span>
-					<span
-						class="inline-block transition-all duration-400 delay-600 ease-out {isRevealed
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">
-						&bull; Web Developer</span>
-					<span
-						class="inline-block transition-all duration-400 delay-900 ease-out {isRevealed
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">
-						&bull; Designer</span>
-				</div>
-
-				<div class="transition-opacity duration-500 delay-200" class:opacity-0={!isRevealed}>
-					<div class="w-full md:w-100 overflow-hidden mb-6 mx-auto sm:mx-0">
-						<div class="flex animate-marquee">
-							{#each [1, 2, 3] as _ (_)}
-								<div class="flex gap-3 px-2 shrink-0">
-									{#each ['TypeScript', 'Svelte', 'React', 'Node.js', 'Rust', 'Go', 'Python', 'Bun', 'Java', 'AWS'] as s (s)}
-										<Badge variant="outline" class="whitespace-nowrap">{s}</Badge>
-									{/each}
-								</div>
-							{/each}
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div
-				class="hero-img w-full sm:w-1/2 flex justify-center transition-all duration-700 ease-in-out delay-100"
-				class:revealed={isRevealed}>
-				<img
-					src="/about-nic.webp"
-					alt="Nic Polumeyv"
-					width="1529"
-					height="2114"
-					class="max-h-[40svh] sm:max-h-[55svh] w-auto rounded-xl object-contain" />
-			</div>
+		<!-- Not positioned or transformed (a flex item takes z-index without it): the entrance's canvas fills its nearest
+		     positioned ancestor, and that has to be the whole section. -->
+		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
+			<Entrance bind:intro />
 		</div>
 	</section>
 
@@ -386,41 +277,3 @@
 
 	<ProjectPanel project={selectedProject} bind:open={panelOpen} />
 </main>
-
-<style>
-	:global(nav.sticky) {
-		background: color-mix(in oklab, var(--background) 30%, transparent) !important;
-	}
-
-	/* Mobile-first: text slides down from top, image slides up from bottom. */
-	.hero-text {
-		transform: translateY(-30%);
-	}
-	.hero-text.revealed {
-		transform: translateY(0);
-	}
-	.hero-img {
-		opacity: 0;
-		transform: translateY(30%);
-	}
-	.hero-img.revealed {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	/* sm+ (a phone on its side included): side by side, horizontal slide */
-	@media (min-width: 40rem) {
-		.hero-text {
-			transform: translateX(50%);
-		}
-		.hero-text.revealed {
-			transform: translateX(0);
-		}
-		.hero-img {
-			transform: translateX(60%);
-		}
-		.hero-img.revealed {
-			transform: translateX(0);
-		}
-	}
-</style>

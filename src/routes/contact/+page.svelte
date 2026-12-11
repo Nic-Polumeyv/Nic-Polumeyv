@@ -10,7 +10,7 @@
 	<meta name="description" content="Get in touch with Polumeyv. We build custom scheduling, client management, and workflow automation for service businesses." />
 </svelte:head>
 
-<section class="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden px-4 sm:px-6 pt-12 sm:pt-0">
+<section class="relative flex min-h-svh items-center overflow-hidden px-4 sm:px-6 pt-12 sm:pt-0">
 	<div class="mx-auto w-full max-w-6xl text-center">
 		<h1 class="mb-4 sm:mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
 			Let's Build Something Together
