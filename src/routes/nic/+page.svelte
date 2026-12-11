@@ -14,8 +14,6 @@
 	import SunIcon from '@lucide/svelte/icons/sun';
 	import MoonIcon from '@lucide/svelte/icons/moon';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import Particles from '#lib/components/Particles.svelte';
-	import Aurora from '#lib/components/Aurora.svelte';
 	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
@@ -74,23 +72,12 @@
 <main class="text-foreground">
 	<!-- svh, not vh: on a phone vh is the viewport with the browser bars hidden, so a vh hero puts its lower half under them.
 	     overflow-x-clip, not hidden: hidden turns the other axis to auto, and a nested scroller is what iOS locks onto. -->
-	<!-- Each piece's own classes are the finished page; its `intro:` classes are where it waits while the entrance plays,
-	     and its delay is how long after the entrance it follows. -->
+	<!-- Positioned, and nothing between it and the entrance is positioned or transformed: the entrance's canvas fills its
+	     nearest positioned ancestor, and that has to be the whole section. -->
 	<section
 		data-intro={intro ? '' : undefined}
 		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0">
-		<div class="absolute inset-0 z-0 transition-opacity duration-1000 intro:opacity-0">
-			<div class="absolute inset-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
-				<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
-			</div>
-			<div class="absolute inset-0 transition-opacity duration-1000 dark:opacity-0">
-				<Aurora />
-			</div>
-		</div>
-
-		<!-- Not positioned or transformed (a flex item takes z-index without it): the entrance's canvas fills its nearest
-		     positioned ancestor, and that has to be the whole section. -->
-		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
+		<div class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
 			<Entrance bind:intro />
 		</div>
 	</section>

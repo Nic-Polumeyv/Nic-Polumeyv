@@ -216,6 +216,8 @@
 
 	function generatePath(w: number, h: number, r: number): string {
 		const radius = Math.min(r, Math.min(w, h) / 2);
+		// A square card is a plain rectangle: a path with zero-radius arcs in it is one more thing a browser can refuse.
+		if (!radius) return `M 0 0 L ${w} 0 L ${w} ${h} L 0 ${h} Z`;
 		return [
 			`M ${radius} 0`,
 			`L ${w - radius} 0`,
@@ -236,7 +238,7 @@
 		if (!card) return;
 		const rect = card.getBoundingClientRect();
 		if (rect.width === 0 || rect.height === 0) return;
-		const borderRadius = parseFloat(getComputedStyle(card).borderRadius) || 12;
+		const borderRadius = parseFloat(getComputedStyle(card).borderRadius) || 0;
 		offsetPath = generatePath(rect.width, rect.height, borderRadius);
 	}
 
@@ -325,7 +327,6 @@
 		position: absolute;
 		width: var(--fp-size);
 		height: var(--fp-size);
-		border-radius: 50%;
 		pointer-events: none;
 		background: currentColor;
 		opacity: var(--fp-opacity);

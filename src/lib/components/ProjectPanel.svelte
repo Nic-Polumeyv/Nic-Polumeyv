@@ -102,7 +102,7 @@
 				in:spinScale={{ duration: 600, delay: 200, easing: backOut }}
 				out:fade={{ duration: 150 }}
 				onclick={close}
-				class="absolute top-4 right-4 z-10 size-10 rounded-full bg-muted/80 backdrop-blur grid place-items-center hover:bg-muted transition-colors"
+				class="absolute top-4 right-4 z-10 size-10 bg-muted/80 backdrop-blur grid place-items-center hover:bg-muted transition-colors"
 				aria-label="Close panel">
 				<XIcon class="size-5" />
 			</button>
