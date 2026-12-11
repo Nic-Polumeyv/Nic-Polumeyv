@@ -9,47 +9,14 @@
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
 	import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right';
-	import Scale from '@lucide/svelte/icons/scale';
-	import Scissors from '@lucide/svelte/icons/scissors';
-	import UtensilsCrossed from '@lucide/svelte/icons/utensils-crossed';
-	import Car from '@lucide/svelte/icons/car';
-	import Heart from '@lucide/svelte/icons/heart';
-	import Camera from '@lucide/svelte/icons/camera';
-	import Wind from '@lucide/svelte/icons/wind';
-	import Coffee from '@lucide/svelte/icons/coffee';
-	import Award from '@lucide/svelte/icons/award';
-	import Home from '@lucide/svelte/icons/home';
 	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import SchedulingVisual from '#lib/visuals/SchedulingVisual.svelte';
-	import ClientManagementVisual from '#lib/visuals/ClientManagementVisual.svelte';
-	import DashboardVisual from '#lib/visuals/DashboardVisual.svelte';
 	import WorkflowVisual from '#lib/visuals/WorkflowVisual.svelte';
-	import AIVisual from '#lib/visuals/AIVisual.svelte';
 	import MultiTeamVisual from '#lib/visuals/MultiTeamVisual.svelte';
 
-	const business = [
-		{
-			name: 'Hair Salons',
-			icon: Scissors,
-			description: 'Appointment booking, stylist schedules, and client preferences',
-		},
-		{ name: 'Law Firms', icon: Scale, description: 'Case management, client intake, and billing automation' },
-		{
-			name: 'Restaurants',
-			icon: UtensilsCrossed,
-			description: 'Reservations, waitlist management, and table coordination',
-		},
-		{ name: 'Auto Services', icon: Car, description: 'Service appointments, vehicle history, and repair tracking' },
-		{ name: 'Healthcare', icon: Heart, description: 'Patient scheduling, intake forms, and appointment reminders' },
-		{ name: 'Photography', icon: Camera, description: 'Session booking, client galleries, and contract management' },
-		{ name: 'Barbershops', icon: Wind, description: 'Walk-ins, appointments, and barber availability' },
-		{ name: 'Cafes', icon: Coffee, description: 'Order ahead, catering requests, and loyalty programs' },
-		{ name: 'Consulting', icon: Award, description: 'Client meetings, project tracking, and invoicing' },
-		{ name: 'Real Estate', icon: Home, description: 'Property showings, client management, and document signing' },
-	];
-
-	const features = [
+	// The three that get a picture; the rest of the build is listed after them in words.
+	const pillars = [
 		{
 			title: 'Custom Scheduling Systems',
 			tagline: "You run your business. We'll run your calendar.",
@@ -62,10 +29,10 @@
 			},
 		},
 		{
-			title: 'Automated Client Management',
-			tagline: 'Less chasing. More serving.',
-			details: ['Smart reminders & follow-ups', 'Client preference tracking', 'Communication history'],
-			visual: ClientManagementVisual,
+			title: 'Workflow Automation',
+			tagline: "Manual tasks are expensive. Let's kill them.",
+			details: ['Automated task assignments', 'Reminders & follow-ups', 'Team coordination'],
+			visual: WorkflowVisual,
 			project: {
 				name: 'Cresends',
 				url: 'https://cresends.com',
@@ -73,28 +40,28 @@
 			},
 		},
 		{
-			title: 'Custom Dashboards & Reporting',
-			tagline: "The numbers you care about—nothing you don't.",
-			details: ['Live performance metrics', 'Integrated payroll', 'Revenue analytics'],
-			visual: DashboardVisual,
-		},
-		{
-			title: 'Internal Workflow Automation',
-			tagline: "Manual tasks are expensive. Let's kill them.",
-			details: ['Automated task assignments', 'Smart inventory tracking', 'Team coordination'],
-			visual: WorkflowVisual,
-		},
-		{
-			title: 'AI Integration',
-			tagline: "You don't need more data—you need better decisions.",
-			details: ['Peak time predictions', 'Smart scheduling suggestions', 'Resource optimization'],
-			visual: AIVisual,
-		},
-		{
 			title: 'Multi-Team + Multi-Location',
 			tagline: 'Coordinate chaos across staff, roles, and locations.',
 			details: ['Multi-role management', 'Group class coordination', 'Cross-location sync'],
 			visual: MultiTeamVisual,
+		},
+	];
+
+	const alsoBuilt = [
+		{
+			title: 'Client Management',
+			tagline: 'Less chasing. More serving.',
+			details: ['Preference tracking', 'Communication history', 'Follow-ups'],
+		},
+		{
+			title: 'Dashboards & Reporting',
+			tagline: "The numbers you care about, nothing you don't.",
+			details: ['Live metrics', 'Integrated payroll', 'Revenue analytics'],
+		},
+		{
+			title: 'AI Integration',
+			tagline: "You don't need more data. You need better decisions.",
+			details: ['Peak time predictions', 'Scheduling suggestions', 'Resource optimization'],
 		},
 	];
 
@@ -225,7 +192,7 @@
 			</div>
 
 			<div class="divide-y">
-				{#each features as feature (feature.title)}
+				{#each pillars as feature (feature.title)}
 					<div
 						class="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20 py-12 md:py-16"
 						{@attach scrollReveal({ y: 40 })}>
@@ -258,28 +225,20 @@
 					</div>
 				{/each}
 
-				<div class="pt-12 md:pt-16" {@attach scrollReveal({ y: 40 })}>
-					<div class="mb-8 text-center lg:text-left">
-						<h3 class="mb-2 text-xl font-bold tracking-tight sm:text-2xl md:text-3xl">Built for Every Business</h3>
-						<p class="text-base text-muted-foreground sm:text-lg">
-							From salons to law firms, we build custom solutions for service businesses of all types.
-						</p>
-					</div>
-
-					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
-						{#each business as b (b.name)}
-							{const Icon = b.icon}
-							<Item.Root class="p-2! sm:p-3! bg-card shadow-sm">
-								<Item.Media>
-									<Icon class="size-4 sm:size-5 text-primary" />
-								</Item.Media>
-								<Item.Content>
-									<Item.Title class="text-xs! sm:text-sm!">{b.name}</Item.Title>
-								</Item.Content>
-							</Item.Root>
-						{/each}
-					</div>
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 py-12 md:py-16" {@attach scrollReveal({ y: 40 })}>
+					{#each alsoBuilt as item (item.title)}
+						<div class="text-center md:text-left">
+							<h3 class="mb-2 text-lg font-bold tracking-tight sm:text-xl">{item.title}</h3>
+							<p class="mb-3 text-sm text-muted-foreground">{item.tagline}</p>
+							<p class="text-xs text-muted-foreground">{item.details.join(' · ')}</p>
+						</div>
+					{/each}
 				</div>
+
+				<p class="pt-12 md:pt-16 text-center md:text-left text-base text-muted-foreground sm:text-lg" {@attach scrollReveal({ y: 40 })}>
+					Built for <span class="text-foreground">salons, barbershops, law firms, restaurants, clinics, studios,</span> and anyone else
+					who runs on appointments.
+				</p>
 			</div>
 		</div>
 	</section>
