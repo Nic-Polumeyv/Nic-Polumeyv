@@ -38,7 +38,7 @@
 	</div>
 {/snippet}
 
-<!-- Every connector is as long as a card is wide, across and down, so the cards sit on an even grid. -->
+<!-- Connectors are the same length across and down, so the branch sits on the same grid as the main row. -->
 <div class="mx-auto grid w-fit grid-cols-[repeat(7,auto)] items-center py-2 sm:py-6" inert>
 	{@render node(UserPlus, 0)}
 	{@render line(1)}

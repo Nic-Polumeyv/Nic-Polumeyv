@@ -60,21 +60,21 @@
 	];
 </script>
 
-<!-- Sized by its cells, not the space it gets, so the pair stays side by side and compact at every width. -->
+<!-- Sized by its cells, not the space it gets, so the pair stays side by side and compact; it needs about 290px. -->
 <div class="mx-auto flex w-fit gap-2 sm:gap-4" inert>
 	<div class="border p-2.5 sm:p-4">
 		<p class="text-xs font-semibold sm:text-sm">January 2026</p>
 
-		<div class="mt-3 grid grid-cols-[repeat(7,--spacing(6.5))] text-center text-[10px] font-medium text-muted-foreground sm:grid-cols-[repeat(7,--spacing(9))] sm:text-xs">
+		<div class="mt-3 grid grid-cols-[repeat(7,--spacing(6))] text-center text-[10px] font-medium text-muted-foreground sm:grid-cols-[repeat(7,--spacing(9))] sm:text-xs">
 			{#each weekdays as day (day)}
 				<div>{day}</div>
 			{/each}
 		</div>
 
-		<div class="mt-1 grid grid-cols-[repeat(7,--spacing(6.5))] text-center text-[11px] sm:grid-cols-[repeat(7,--spacing(9))] sm:text-sm">
+		<div class="mt-1 grid grid-cols-[repeat(7,--spacing(6))] text-center text-[11px] sm:grid-cols-[repeat(7,--spacing(9))] sm:text-sm">
 			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
 				<div
-					class="flex h-6.5 items-center justify-center sm:h-9
+					class="flex h-6 items-center justify-center sm:h-9
 						{day.selected
 							? 'bg-primary text-primary-foreground'
 							: day.currentMonth

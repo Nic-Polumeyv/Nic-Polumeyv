@@ -2,16 +2,15 @@
 @import 'sheer-ui/styles';
 @source '../../node_modules/@polumeyv/kit/src/app.html';
 @source '../../node_modules/sheer-ui/dist/blocks';
-@source '../../node_modules/sheer-ui/dist/components/badge';
 @source '../../node_modules/sheer-ui/dist/components/button';
 @source '../../node_modules/sheer-ui/dist/components/card';
+@source '../../node_modules/sheer-ui/dist/components/empty';
 @source '../../node_modules/sheer-ui/dist/components/item';
 @source '../../node_modules/sheer-ui/dist/components/separator';
 @source '../../node_modules/sheer-ui/dist/components/theme-toggle';
-@source '../../node_modules/sheer-ui/dist/components/toggle';
 @source '../../node_modules/sheer-ui/dist/internal';
 
-/* Inside [data-intro], which /nic's hero carries while its entrance plays. Reduced motion has no entrance, so there
+/* Inside [data-intro], which the home page's hero carries while its entrance plays. Reduced motion has no entrance, so there
    these never apply and the finished page is what renders. */
 @custom-variant intro {
 	@media (prefers-reduced-motion: no-preference) {
