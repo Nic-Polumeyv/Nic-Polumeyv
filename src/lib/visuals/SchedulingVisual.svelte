@@ -62,42 +62,40 @@
 	];
 </script>
 
-<div class="mx-auto grid w-full max-w-4xl grid-cols-1 sm:grid-cols-2 gap-4">
-	<div class="flex items-center justify-center rounded-2xl bg-card p-4 sm:p-5 shadow-sm min-h-85" inert>
-		<div class="w-full max-w-80 rounded-xl border bg-background p-4">
-			<div class="flex items-center justify-between">
-				<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Previous month">
-					-
-				</button>
-				<p class="text-sm font-semibold">January 2026</p>
-				<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Next month">
-					+
-				</button>
-			</div>
+<div class="mx-auto flex w-full max-w-sm sm:max-w-none sm:w-fit flex-col sm:flex-row sm:items-start gap-4">
+	<div class="sm:w-72 shrink-0 rounded-2xl bg-card p-4 sm:p-5 shadow-sm" inert>
+		<div class="flex items-center justify-between">
+			<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Previous month">
+				-
+			</button>
+			<p class="text-sm font-semibold">January 2026</p>
+			<button type="button" class="size-8 rounded-md border text-muted-foreground" tabindex="-1" aria-label="Next month">
+				+
+			</button>
+		</div>
 
-			<div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted-foreground">
-				{#each weekdays as day}
-					<div>{day}</div>
-				{/each}
-			</div>
+		<div class="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted-foreground">
+			{#each weekdays as day (day)}
+				<div>{day}</div>
+			{/each}
+		</div>
 
-			<div class="mt-2 grid grid-cols-7 gap-1 text-center text-sm">
-				{#each calendarDays as day}
-					<div
-						class="flex aspect-square items-center justify-center rounded-md
-							{day.selected
-								? 'bg-primary text-primary-foreground'
-								: day.currentMonth
-									? 'text-foreground'
-									: 'text-muted-foreground/40'}">
-						{day.label}
-					</div>
-				{/each}
-			</div>
+		<div class="mt-2 grid grid-cols-7 gap-1 text-center text-sm">
+			{#each calendarDays as day (`${day.currentMonth}-${day.label}`)}
+				<div
+					class="flex aspect-square items-center justify-center rounded-md
+						{day.selected
+							? 'bg-primary text-primary-foreground'
+							: day.currentMonth
+								? 'text-foreground'
+								: 'text-muted-foreground/40'}">
+					{day.label}
+				</div>
+			{/each}
 		</div>
 	</div>
 
-	<div class="rounded-2xl bg-card p-4 sm:p-5 shadow-sm min-h-85">
+	<div class="rounded-2xl bg-card p-4 sm:p-5 shadow-sm">
 		<div class="flex items-start justify-between gap-3">
 			<div>
 				<p class="text-sm font-semibold">Available time slots</p>
@@ -105,16 +103,14 @@
 			</div>
 		</div>
 
-		<div class="mt-5 grid grid-cols-2 gap-2">
+		<div class="mt-4 grid grid-cols-2 sm:grid-cols-1 gap-2">
 			{#each timeSlots as slot (slot.time)}
 				<button
 					type="button"
-					class="flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition
+					class="rounded-xl border px-2 sm:px-4 py-2 text-xs sm:text-sm whitespace-nowrap transition
 			{slot.available ? 'border-border bg-background hover:border-primary/20 hover:bg-accent/40' : 'border-border/60 bg-muted/30 opacity-50'}"
 					disabled={!slot.available}>
-					<div class="flex items-center justify-center mx-auto text-sm gap-3">
-						{slot.time}
-					</div>
+					{slot.time}
 				</button>
 			{/each}
 		</div>

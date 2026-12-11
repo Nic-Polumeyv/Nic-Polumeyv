@@ -3,7 +3,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 
 	/*
-	 * /nic's heading and line of roles, and their entrance: each is what is left of something made of glyphs.
+	 * The home page's heading and line of roles, and their entrance: each is what is left of something made of glyphs.
 	 *
 	 * A canvas fills the hero. First a field: a grid of glyphs in the heading's own font, colour and letter pitch,
 	 * laid out so that the heading's letters are cells of it. It spreads out from the two cells of "Hi", raggedly, and

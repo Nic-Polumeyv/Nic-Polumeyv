@@ -5,10 +5,7 @@
 	import { initTheme } from 'sheer-ui/components/theme-toggle';
 	import { Footer } from 'sheer-ui/blocks';
 
-	const navLinks = [
-		{ label: 'Nic', href: resolve('nic') },
-		{ label: 'Contact', href: resolve('contact') },
-	];
+	const navLinks = [{ label: 'Contact', href: resolve('contact') }];
 
 	const legalLinks = [
 		{ label: 'Privacy', href: resolve('legal/privacy') },
