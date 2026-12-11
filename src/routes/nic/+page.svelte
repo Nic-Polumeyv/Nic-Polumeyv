@@ -16,7 +16,7 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import Particles from '#lib/components/Particles.svelte';
 	import Aurora from '#lib/components/Aurora.svelte';
-	import GlyphHeading from './GlyphHeading.svelte';
+	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
 
@@ -92,28 +92,7 @@
 		     the heading's field fills its nearest positioned ancestor, and that has to be the whole section. -->
 		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
 			<div class="w-full sm:w-1/2 shrink-0">
-				<GlyphHeading bind:intro />
-
-				<div
-					class="text-muted-foreground text-base sm:text-lg mb-4 *:inline-block *:transition-[opacity,translate] *:duration-400 *:ease-out intro:*:opacity-0 intro:*:translate-y-2">
-					<span class="delay-300">Software Engineer</span>
-					<span class="delay-600">&bull; Web Developer</span>
-					<span class="delay-900">&bull; Designer</span>
-				</div>
-
-				<div class="transition-opacity duration-500 delay-200 intro:opacity-0">
-					<div class="w-full md:w-100 overflow-hidden mb-6 mx-auto sm:mx-0">
-						<div class="flex animate-marquee">
-							{#each [1, 2, 3] as _ (_)}
-								<div class="flex gap-3 px-2 shrink-0">
-									{#each ['TypeScript', 'Svelte', 'React', 'Node.js', 'Rust', 'Go', 'Python', 'Bun', 'Java', 'AWS'] as s (s)}
-										<Badge variant="outline" class="whitespace-nowrap">{s}</Badge>
-									{/each}
-								</div>
-							{/each}
-						</div>
-					</div>
-				</div>
+				<Entrance bind:intro />
 			</div>
 
 			<div
