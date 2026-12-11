@@ -13,7 +13,6 @@
 		"handful": "catalog:ui"
 	},
 	"devDependencies": {
-		"@fontsource-variable/inter": "catalog:styling",
 		"@lucide/svelte": "catalog:ui",
 		"@polumeyv/kit": "catalog:infra",
 		"@sveltejs/kit": "catalog:",

@@ -82,6 +82,8 @@
 	const figureHeight = (CONFIG.body.headRadius * 2 + CONFIG.body.torsoLength + CONFIG.body.upperLeg + CONFIG.body.lowerLeg) * S + 8;
 	const cx = figureWidth / 2;
 	const groundY = figureHeight - 2;
+	// Shoulder height: a corner then takes about one step at the usual card size.
+	const pivot = upperLeg + lowerLeg + torsoLen;
 
 	const DEG2RAD = Math.PI / 180;
 
@@ -214,18 +216,22 @@
 		setTimeout(() => fp.remove(), CONFIG.footprints.fadeTime);
 	}
 
+	// The card's outline pushed out by `pivot`, which the walker rides at that height above his feet. The push rounds
+	// every corner about the card's own, so on a square card his feet hold the corner while his body swings round it.
 	function generatePath(w: number, h: number, r: number): string {
-		const radius = Math.min(r, Math.min(w, h) / 2);
+		const inner = Math.min(r, Math.min(w, h) / 2);
+		const outer = inner + pivot;
 		return [
-			`M ${radius} 0`,
-			`L ${w - radius} 0`,
-			`A ${radius} ${radius} 0 0 1 ${w} ${radius}`,
-			`L ${w} ${h - radius}`,
-			`A ${radius} ${radius} 0 0 1 ${w - radius} ${h}`,
-			`L ${radius} ${h}`,
-			`A ${radius} ${radius} 0 0 1 0 ${h - radius}`,
-			`L 0 ${radius}`,
-			`A ${radius} ${radius} 0 0 1 ${radius} 0`,
+			// Mid-edge, where he stands when reduced motion stops the walk: at a corner half of him hangs off the card.
+			`M ${w / 2} ${-pivot}`,
+			`L ${w - inner} ${-pivot}`,
+			`A ${outer} ${outer} 0 0 1 ${w + pivot} ${inner}`,
+			`L ${w + pivot} ${h - inner}`,
+			`A ${outer} ${outer} 0 0 1 ${w - inner} ${h + pivot}`,
+			`L ${inner} ${h + pivot}`,
+			`A ${outer} ${outer} 0 0 1 ${-pivot} ${h - inner}`,
+			`L ${-pivot} ${inner}`,
+			`A ${outer} ${outer} 0 0 1 ${inner} ${-pivot}`,
 			'Z',
 		].join(' ');
 	}
@@ -236,7 +242,7 @@
 		if (!card) return;
 		const rect = card.getBoundingClientRect();
 		if (rect.width === 0 || rect.height === 0) return;
-		const borderRadius = parseFloat(getComputedStyle(card).borderRadius) || 12;
+		const borderRadius = parseFloat(getComputedStyle(card).borderRadius) || 0;
 		offsetPath = generatePath(rect.width, rect.height, borderRadius);
 	}
 
@@ -268,6 +274,7 @@
 	class="relative"
 	style="
 		--walk-duration: {duration}s;
+		--pivot: {pivot}px;
 		--fp-size: {CONFIG.footprints.size}px;
 		--fp-opacity: {CONFIG.footprints.opacity};
 		--fp-fade: {CONFIG.footprints.fadeTime}ms;
@@ -305,7 +312,7 @@
 		opacity: 0;
 		animation: walk-path var(--walk-duration) linear infinite;
 		offset-rotate: auto;
-		offset-anchor: center 100%;
+		offset-anchor: center calc(100% - var(--pivot));
 	}
 
 	.walker.walker-ready {
@@ -325,7 +332,6 @@
 		position: absolute;
 		width: var(--fp-size);
 		height: var(--fp-size);
-		border-radius: 50%;
 		pointer-events: none;
 		background: currentColor;
 		opacity: var(--fp-opacity);

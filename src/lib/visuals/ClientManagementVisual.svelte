@@ -18,7 +18,7 @@
 			<div class="rounded-xl bg-muted/30 p-3">
 				<div class="flex items-center justify-between mb-2">
 					<div class="flex items-center gap-2">
-						<div class="size-2 rounded-full {group.color}"></div>
+						<div class="size-2 {group.color}"></div>
 						<span class="text-xs font-medium">{group.status}</span>
 					</div>
 					<span class="text-xs text-muted-foreground">{group.count}</span>

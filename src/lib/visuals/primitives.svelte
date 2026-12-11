@@ -2,8 +2,8 @@
 	export { card, person };
 </script>
 
-{#snippet card(x: number, y: number, w: number, h: number, rx: number = 8)}
-	<rect {x} {y} width={w} height={h} {rx} class="fill-card stroke-border" stroke-width="0.5" />
+{#snippet card(x: number, y: number, w: number, h: number)}
+	<rect {x} {y} width={w} height={h} class="fill-card stroke-border" stroke-width="0.5" />
 {/snippet}
 
 {#snippet person(cx: number, cy: number, scale: number = 1, muted: boolean = false)}

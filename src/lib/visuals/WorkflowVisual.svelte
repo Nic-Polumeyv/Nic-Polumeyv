@@ -23,17 +23,17 @@
 	<text x="70" y="93" class="fill-muted-foreground" font-size="6.5" opacity="0.6">Instant · Auto</text>
 
 	<!-- Email card -->
-	{@render card(168, 68, 130, 38, 6)}
-	<g transform="translate(168, 68)">
+	{@render card(180, 68, 130, 38)}
+	<g transform="translate(180, 68)">
 		<!-- Envelope icon -->
-		<rect x="8" y="8" width="18" height="13" rx="2" class="stroke-primary" stroke-width="0.75" fill="none" opacity="0.4" />
+		<rect x="8" y="8" width="18" height="13" class="stroke-primary" stroke-width="0.75" fill="none" opacity="0.4" />
 		<path d="M8 10 L17 17 L26 10" class="stroke-primary" stroke-width="0.75" fill="none" opacity="0.4" />
 		<!-- Email lines -->
-		<rect x="34" y="10" width="44" height="4" rx="1.5" class="fill-foreground" opacity="0.45" />
-		<rect x="34" y="18" width="72" height="3" rx="1.5" class="fill-muted-foreground" opacity="0.18" />
-		<rect x="34" y="25" width="56" height="3" rx="1.5" class="fill-muted-foreground" opacity="0.1" />
+		<rect x="34" y="10" width="44" height="4" class="fill-foreground" opacity="0.45" />
+		<rect x="34" y="18" width="72" height="3" class="fill-muted-foreground" opacity="0.18" />
+		<rect x="34" y="25" width="56" height="3" class="fill-muted-foreground" opacity="0.1" />
 	</g>
-	<line x1="60" y1="86" x2="168" y2="86" class="stroke-muted-foreground" stroke-width="0.5" opacity="0.12" />
+	<line x1="60" y1="86" x2="180" y2="86" class="stroke-muted-foreground" stroke-width="0.5" opacity="0.12" />
 
 	<line x1="50" y1="95" x2="50" y2="125" class="stroke-emerald-500" stroke-width="1.5" opacity="0.2" />
 
@@ -62,9 +62,9 @@
 	<text x="70" y="223" class="fill-muted-foreground" font-size="9" font-weight="500" opacity="0.5">Follow-up</text>
 	<text x="70" y="233" class="fill-muted-foreground" font-size="6.5" opacity="0.3">48h delay</text>
 
-	<!-- Feedback loop: clean right-angle path with rounded corners -->
+	<!-- Feedback loop -->
 	<path
-		d="M40 225 L20 225 Q15 225 15 220 L15 140 Q15 135 20 135 L40 135"
+		d="M40 225 L15 225 L15 135 L40 135"
 		class="stroke-muted-foreground"
 		stroke-width="0.75"
 		stroke-dasharray="3 2"
