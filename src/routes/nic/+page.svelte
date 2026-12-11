@@ -16,6 +16,7 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import Particles from '#lib/components/Particles.svelte';
 	import Aurora from '#lib/components/Aurora.svelte';
+	import GlyphHeading from './GlyphHeading.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
 
@@ -57,6 +58,9 @@
 	let selectedProject: (typeof projects)[number] | null = $state(null);
 	let panelOpen = $state(false);
 
+	// True while the heading plays its entrance; the rest of the hero waits for it.
+	let intro = $state(true);
+
 	function openProject(project: (typeof projects)[number]) {
 		selectedProject = project;
 		panelOpen = true;
@@ -70,48 +74,34 @@
 <main class="text-foreground">
 	<!-- svh, not vh: on a phone vh is the viewport with the browser bars hidden, so a vh hero puts its lower half under them.
 	     overflow-x-clip, not hidden: hidden turns the other axis to auto, and a nested scroller is what iOS locks onto. -->
-	<!-- The intro is transitions only. Each piece's own classes are the finished page; `starting:` is where it comes from
-	     (@starting-style) and its delay is when, counted from --morph ("Hey there!" has landed and held a beat) and
-	     --reveal (the morph is done). Nothing waits on script, and without a transition the finished page is simply there. -->
+	<!-- Each piece's own classes are the finished page; its `intro:` classes are where it waits while the entrance plays,
+	     and its delay is how long after the entrance it follows. -->
 	<section
-		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0 -mt-16 [--morph:1.6s] [--reveal:2.8s]">
-		<div class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
-			<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
-		</div>
-
-		<!-- Two layers because they fade on different clocks: the outer one once, with the intro; the inner one with the theme. -->
-		<div
-			class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-1000 delay-(--morph) starting:opacity-0 motion-reduce:transition-none">
+		data-intro={intro ? '' : undefined}
+		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0 -mt-16">
+		<div class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-1000 intro:opacity-0">
+			<div class="absolute inset-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
+				<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
+			</div>
 			<div class="absolute inset-0 transition-opacity duration-1000 dark:opacity-0">
 				<Aurora />
 			</div>
 		</div>
 
-		<div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
-			<!-- Stacked, the text comes down from above and the image up from below; side by side, both come from the right. -->
-			<div
-				class="w-full sm:w-1/2 shrink-0 transition-[translate] duration-700 ease-in-out delay-(--reveal) starting:-translate-y-[30%] sm:starting:translate-x-1/2 sm:starting:translate-y-0 motion-reduce:transition-none">
-				<h1
-					class="grid justify-items-center sm:justify-items-start mb-4 text-4xl md:text-6xl lg:text-7xl font-black leading-none whitespace-nowrap">
-					<span
-						aria-hidden="true"
-						class="col-start-1 row-start-1 invisible opacity-0 blur-md transition-[opacity,filter,visibility] duration-1200 ease-in-out delay-(--morph) starting:visible starting:opacity-100 starting:blur-none motion-reduce:transition-none *:inline-block *:transition-[opacity,translate] *:duration-500 *:ease-out *:starting:opacity-0 *:starting:translate-y-4 motion-reduce:*:transition-none">
-						<span class="delay-200">Hey</span>
-						<span class="delay-500">there!</span>
-					</span>
-					<span
-						class="col-start-1 row-start-1 transition-[opacity,filter] duration-1200 ease-in-out delay-(--morph) starting:opacity-0 starting:blur-md motion-reduce:transition-none"
-						>I'm Nic,</span>
-				</h1>
+		<!-- Nothing from here down to the heading is positioned or transformed (a flex item takes z-index without it):
+		     the heading's field fills its nearest positioned ancestor, and that has to be the whole section. -->
+		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
+			<div class="w-full sm:w-1/2 shrink-0">
+				<GlyphHeading bind:intro />
 
 				<div
-					class="text-muted-foreground text-base sm:text-lg mb-4 *:inline-block *:transition-[opacity,translate] *:duration-400 *:ease-out *:starting:opacity-0 *:starting:translate-y-2 motion-reduce:*:transition-none">
-					<span class="delay-[calc(var(--reveal)+0.3s)]">Software Engineer</span>
-					<span class="delay-[calc(var(--reveal)+0.6s)]">&bull; Web Developer</span>
-					<span class="delay-[calc(var(--reveal)+0.9s)]">&bull; Designer</span>
+					class="text-muted-foreground text-base sm:text-lg mb-4 *:inline-block *:transition-[opacity,translate] *:duration-400 *:ease-out intro:*:opacity-0 intro:*:translate-y-2">
+					<span class="delay-300">Software Engineer</span>
+					<span class="delay-600">&bull; Web Developer</span>
+					<span class="delay-900">&bull; Designer</span>
 				</div>
 
-				<div class="transition-opacity duration-500 delay-[calc(var(--reveal)+0.2s)] starting:opacity-0 motion-reduce:transition-none">
+				<div class="transition-opacity duration-500 delay-200 intro:opacity-0">
 					<div class="w-full md:w-100 overflow-hidden mb-6 mx-auto sm:mx-0">
 						<div class="flex animate-marquee">
 							{#each [1, 2, 3] as _ (_)}
@@ -127,7 +117,7 @@
 			</div>
 
 			<div
-				class="w-full sm:w-1/2 flex justify-center transition-[opacity,translate] duration-700 ease-in-out delay-[calc(var(--reveal)+0.1s)] starting:opacity-0 starting:translate-y-[30%] sm:starting:translate-x-[60%] sm:starting:translate-y-0 motion-reduce:transition-none">
+				class="w-full sm:w-1/2 flex justify-center transition-[opacity,translate] duration-700 ease-in-out delay-100 intro:opacity-0 intro:translate-y-[30%] sm:intro:translate-x-[60%] sm:intro:translate-y-0">
 				<img
 					src="/about-nic.webp"
 					alt="Nic Polumeyv"

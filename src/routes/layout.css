@@ -11,6 +11,16 @@
 @source '../../node_modules/sheer-ui/dist/internal';
 @import '@fontsource-variable/inter';
 
+/* Inside [data-intro], which /nic's hero carries while its entrance plays. Reduced motion has no entrance, so there
+   these never apply and the finished page is what renders. */
+@custom-variant intro {
+	@media (prefers-reduced-motion: no-preference) {
+		&:where([data-intro] *) {
+			@slot;
+		}
+	}
+}
+
 @theme inline {
 	--animate-aurora: aurora 60s linear infinite;
 	--animate-marquee: marquee 20s linear infinite;
