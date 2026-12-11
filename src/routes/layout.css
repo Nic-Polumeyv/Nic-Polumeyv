@@ -11,13 +11,6 @@
 @source '../../node_modules/sheer-ui/dist/internal';
 @import '@fontsource-variable/inter';
 
-@keyframes fade-up {
-	from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-}
-
 @theme inline {
 	--animate-aurora: aurora 60s linear infinite;
 	--animate-marquee: marquee 20s linear infinite;
