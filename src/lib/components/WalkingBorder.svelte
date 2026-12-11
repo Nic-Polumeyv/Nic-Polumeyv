@@ -222,7 +222,8 @@
 		const inner = Math.min(r, Math.min(w, h) / 2);
 		const outer = inner + pivot;
 		return [
-			`M ${inner} ${-pivot}`,
+			// Mid-edge, where he stands when reduced motion stops the walk: at a corner half of him hangs off the card.
+			`M ${w / 2} ${-pivot}`,
 			`L ${w - inner} ${-pivot}`,
 			`A ${outer} ${outer} 0 0 1 ${w + pivot} ${inner}`,
 			`L ${w + pivot} ${h - inner}`,

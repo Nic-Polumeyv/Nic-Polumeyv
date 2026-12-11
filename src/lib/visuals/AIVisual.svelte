@@ -51,14 +51,14 @@
 	<circle cx="248" cy="180" r="2.5" class="fill-primary-foreground" opacity="0.9" />
 
 	<!-- Output labels -->
-	<rect x="264" y="54" width="36" height="4" rx="2" class="fill-emerald-500" opacity="0.35" />
-	<rect x="264" y="61" width="24" height="3" rx="1.5" class="fill-muted-foreground" opacity="0.2" />
+	<rect x="264" y="54" width="36" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="61" width="24" height="3" class="fill-muted-foreground" opacity="0.2" />
 
-	<rect x="264" y="114" width="32" height="4" rx="2" class="fill-emerald-500" opacity="0.35" />
-	<rect x="264" y="121" width="28" height="3" rx="1.5" class="fill-muted-foreground" opacity="0.2" />
+	<rect x="264" y="114" width="32" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="121" width="28" height="3" class="fill-muted-foreground" opacity="0.2" />
 
-	<rect x="264" y="174" width="40" height="4" rx="2" class="fill-emerald-500" opacity="0.35" />
-	<rect x="264" y="181" width="20" height="3" rx="1.5" class="fill-muted-foreground" opacity="0.2" />
+	<rect x="264" y="174" width="40" height="4" class="fill-emerald-500" opacity="0.35" />
+	<rect x="264" y="181" width="20" height="3" class="fill-muted-foreground" opacity="0.2" />
 </svg>
 
 <style>
