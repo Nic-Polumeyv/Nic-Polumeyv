@@ -8,7 +8,6 @@
 	import { Badge } from 'sheer-ui/components/badge';
 	import { Button } from 'sheer-ui/components/button';
 	import { scrollReveal } from 'handful';
-	import MorphingText from '#lib/components/morphing-text.svelte';
 	import MailIcon from '@lucide/svelte/icons/mail';
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MessageCircleIcon from '@lucide/svelte/icons/message-circle';
@@ -17,25 +16,12 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import Particles from '#lib/components/Particles.svelte';
 	import Aurora from '#lib/components/Aurora.svelte';
+	import Entrance from './Entrance.svelte';
 	import WalkingBorder from '#lib/components/WalkingBorder.svelte';
 	import ProjectPanel from '#lib/components/ProjectPanel.svelte';
 
 	const theme = getTheme();
 	let isDarkMode = $derived(theme.current !== 'light');
-
-	// Aurora fades to half immediately on mode switch, then fully out after colors morph
-	let auroraOpacity = $state(1);
-	$effect(() => {
-		if (isDarkMode) {
-			auroraOpacity = 0.3;
-			const t = setTimeout(() => {
-				auroraOpacity = 0;
-			}, 800);
-			return () => clearTimeout(t);
-		} else {
-			auroraOpacity = 1;
-		}
-	});
 
 	const projects = [
 		{
@@ -44,8 +30,8 @@
 			description:
 				'A full-featured booking and management platform for service businesses. Customers can browse services, book appointments, and manage their profiles while professionals get powerful scheduling and client management tools.',
 			url: 'https://polumeyv.com',
-			imgLight: '/projects/polumeyv-light.png',
-			imgDark: '/projects/polumeyv-dark.png',
+			imgLight: '/projects/crescuts-light.png',
+			imgDark: '/projects/crescuts-dark.png',
 			tech: ['SvelteKit', 'TypeScript', 'Tailwind', 'AWS', 'PostgreSQL', 'Stripe'],
 		},
 		{
@@ -72,64 +58,13 @@
 	let selectedProject: (typeof projects)[number] | null = $state(null);
 	let panelOpen = $state(false);
 
+	// True while the heading plays its entrance; the rest of the hero waits for it.
+	let intro = $state(true);
+
 	function openProject(project: (typeof projects)[number]) {
 		selectedProject = project;
 		panelOpen = true;
 	}
-
-	// Intro sequence steps
-	type Step = 'entering' | 'greeting' | 'morphing' | 'revealing';
-	let step = $state<Step>('entering');
-	let wordsRevealed = $state(0);
-
-	// Step 0: Words slide up one by one, then transition to greeting
-	$effect(() => {
-		if (step === 'entering') {
-			const t1 = setTimeout(() => {
-				wordsRevealed = 1;
-			}, 200);
-			const t2 = setTimeout(() => {
-				wordsRevealed = 2;
-			}, 500);
-			const t3 = setTimeout(() => {
-				step = 'greeting';
-			}, 1000);
-			return () => {
-				clearTimeout(t1);
-				clearTimeout(t2);
-				clearTimeout(t3);
-			};
-		}
-	});
-
-	// Step 1: "Hey there" fully visible, after a beat → morph
-	$effect(() => {
-		if (step === 'greeting') {
-			const t = setTimeout(() => {
-				step = 'morphing';
-			}, 300);
-			return () => clearTimeout(t);
-		}
-	});
-
-	// Step 2: Morph "Hey there" → "I'm Nic," then reveal
-	let rolesVisible = $state(0);
-
-	function onMorphComplete() {
-		step = 'revealing';
-		// Stagger the roles appearing one by one
-		setTimeout(() => {
-			rolesVisible = 1;
-		}, 300);
-		setTimeout(() => {
-			rolesVisible = 2;
-		}, 600);
-		setTimeout(() => {
-			rolesVisible = 3;
-		}, 900);
-	}
-
-	const isRevealed = $derived(step === 'revealing');
 </script>
 
 <svelte:head>
@@ -137,82 +72,26 @@
 </svelte:head>
 
 <main class="text-foreground">
-	<section class="relative min-h-screen flex items-center overflow-x-hidden px-4 sm:px-6 md:px-16 lg:px-24 py-16 md:py-0 -mt-16">
-		<div class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-800" class:opacity-0={!isDarkMode}>
-			<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
+	<!-- svh, not vh: on a phone vh is the viewport with the browser bars hidden, so a vh hero puts its lower half under them.
+	     overflow-x-clip, not hidden: hidden turns the other axis to auto, and a nested scroller is what iOS locks onto. -->
+	<!-- Each piece's own classes are the finished page; its `intro:` classes are where it waits while the entrance plays,
+	     and its delay is how long after the entrance it follows. -->
+	<section
+		data-intro={intro ? '' : undefined}
+		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0">
+		<div class="absolute inset-0 z-0 transition-opacity duration-1000 intro:opacity-0">
+			<div class="absolute inset-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
+				<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
+			</div>
+			<div class="absolute inset-0 transition-opacity duration-1000 dark:opacity-0">
+				<Aurora />
+			</div>
 		</div>
 
-		<div
-			class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-1000"
-			style="opacity: {step === 'entering' || step === 'greeting' ? 0 : auroraOpacity}">
-			<Aurora />
-		</div>
-
-		<div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center text-center md:text-left gap-8">
-			<div class="hero-text w-full md:w-1/2 shrink-0 transition-transform duration-700 ease-in-out" class:revealed={isRevealed}>
-				<div class="flex items-center justify-center md:justify-start gap-1 mb-4">
-					{#if step === 'entering'}
-						<div class="text-4xl md:text-6xl lg:text-7xl font-black leading-none">
-							<span
-								class="inline-block transition-all duration-500 ease-out {wordsRevealed >= 1
-									? 'opacity-100 translate-y-0'
-									: 'opacity-0 translate-y-4'}">Hey</span>
-							<span
-								class="inline-block transition-all duration-500 ease-out {wordsRevealed >= 2
-									? 'opacity-100 translate-y-0'
-									: 'opacity-0 translate-y-4'}">
-								there!</span>
-						</div>
-					{:else}
-						<MorphingText
-							texts={['Hey there!', "I'm Nic,"]}
-							initialDelay={0.3}
-							morphDuration={1.2}
-							start={step === 'morphing' || step === 'revealing'}
-							onComplete={onMorphComplete} />
-					{/if}
-				</div>
-
-				<div class="text-muted-foreground text-base sm:text-lg mb-4">
-					<span
-						class="inline-block transition-all duration-400 ease-out {rolesVisible >= 1
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">Software Engineer</span>
-					<span
-						class="inline-block transition-all duration-400 ease-out {rolesVisible >= 2
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">
-						&bull; Web Developer</span>
-					<span
-						class="inline-block transition-all duration-400 ease-out {rolesVisible >= 3
-							? 'opacity-100 translate-y-0'
-							: 'opacity-0 translate-y-2'}">
-						&bull; Designer</span>
-				</div>
-
-				<div class="transition-opacity duration-500 delay-200" class:opacity-0={!isRevealed}>
-					<div class="w-full md:w-100 overflow-hidden mb-6 mx-auto md:mx-0">
-						<div class="flex animate-marquee">
-							{#each [1, 2, 3] as _ (_)}
-								<div class="flex gap-3 px-2 shrink-0">
-									{#each ['TypeScript', 'Svelte', 'React', 'Node.js', 'Rust', 'Go', 'Python', 'Bun', 'Java', 'AWS'] as s (s)}
-										<Badge variant="outline" class="whitespace-nowrap">{s}</Badge>
-									{/each}
-								</div>
-							{/each}
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div
-				class="hero-img w-full md:w-1/2 flex justify-center transition-all duration-700 ease-in-out delay-100"
-				class:revealed={isRevealed}>
-				<img
-					src="/about-nic.webp"
-					alt="Nic Polumeyv"
-					class="max-h-[35vh] sm:max-h-[40vh] md:max-h-[55vh] w-auto rounded-xl object-contain" />
-			</div>
+		<!-- Not positioned or transformed (a flex item takes z-index without it): the entrance's canvas fills its nearest
+		     positioned ancestor, and that has to be the whole section. -->
+		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
+			<Entrance bind:intro />
 		</div>
 	</section>
 
@@ -221,22 +100,22 @@
 		<div class="max-w-5xl mx-auto w-full" {@attach scrollReveal({ y: 40 })}>
 			<div class="flex flex-col items-center md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-20">
 				<div class="text-center md:text-left">
-					<p class="text-white/60 text-xs sm:text-sm uppercase tracking-widest mb-2">Education</p>
+					<p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-widest mb-2">Education</p>
 					<h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-2 text-[#BA0C2F]">University of Georgia</h2>
-					<p class="text-white/60 text-base sm:text-lg">Athens, GA</p>
+					<p class="text-muted-foreground text-base sm:text-lg">Athens, GA</p>
 				</div>
-				<img src="/uga-logo.png" alt="University of Georgia" class="h-20 sm:h-24 md:h-32 object-contain brightness-0 invert" />
+				<img src="/uga-logo.png" alt="University of Georgia" class="h-20 sm:h-24 md:h-32 object-contain brightness-0 dark:invert" />
 			</div>
 
 			<Item.Group class="grid! grid-cols-1 gap-6">
 				<Item.Root variant="outline" class="items-start!">
 					<Item.Content>
-						<div class="flex w-fit items-center gap-2leading-snug font-medium text-xl md:text-2xl!">Real Estate</div>
+						<div class="flex w-fit items-center gap-2 leading-snug font-medium text-xl md:text-2xl!">Real Estate</div>
 						<Badge variant="outline">Major</Badge>
 						<Item.Description>Property markets, valuation, investment analysis, and mortgage lending.</Item.Description>
 					</Item.Content>
 					<Separator class="my-0" />
-					<div class="flex basis-full justify-between gap-2 flex-col items-starttext-sm text-muted-foreground">
+					<div class="flex basis-full justify-between gap-2 flex-col items-start text-sm text-muted-foreground">
 						<p>
 							<span class="font-medium text-foreground">Mortgage & Lending</span> — Deep expertise in mortgage structures, underwriting, loan
 							products, interest rate mechanics, and the secondary mortgage market.
@@ -328,13 +207,13 @@
 			<div class="space-y-8">
 				{#each projects as p, i (p.title)}
 					<Card.Root
-						class="overflow-hidden cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all"
+						class="overflow-hidden py-0! cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all"
 						onclick={() => openProject(p)}>
 						<div class="grid grid-cols-1 md:grid-cols-2">
 							<div class="aspect-video md:aspect-auto">
 								<img src={isDarkMode ? p.imgDark : p.imgLight} alt={p.title} class="w-full h-full object-cover object-top" />
 							</div>
-							<div class="flex flex-col">
+							<div class="flex flex-col gap-6 py-6">
 								<Card.Header>
 									<span class="text-muted-foreground font-mono text-sm">0{i + 1}</span>
 									<Card.Title class="text-2xl! md:text-3xl!">{p.title}</Card.Title>
@@ -398,41 +277,3 @@
 
 	<ProjectPanel project={selectedProject} bind:open={panelOpen} />
 </main>
-
-<style>
-	:global(nav.sticky) {
-		background: color-mix(in oklab, var(--background) 30%, transparent) !important;
-	}
-
-	/* Mobile-first: text slides down from top, image slides up from bottom. */
-	.hero-text {
-		transform: translateY(-30%);
-	}
-	.hero-text.revealed {
-		transform: translateY(0);
-	}
-	.hero-img {
-		opacity: 0;
-		transform: translateY(30%);
-	}
-	.hero-img.revealed {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	/* md+: revert to side-by-side horizontal slide */
-	@media (min-width: 48rem) {
-		.hero-text {
-			transform: translateX(50%);
-		}
-		.hero-text.revealed {
-			transform: translateX(0);
-		}
-		.hero-img {
-			transform: translateX(60%);
-		}
-		.hero-img.revealed {
-			transform: translateX(0);
-		}
-	}
-</style>

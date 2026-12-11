@@ -91,12 +91,12 @@
 </svelte:head>
 
 <!-- Hero Section -->
-<section class="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden px-4 sm:px-6 pt-12 sm:pt-0">
+<section class="relative flex min-h-svh items-center overflow-hidden px-4 sm:px-6 pt-12 sm:pt-0">
 	<div class="mx-auto grid w-full max-w-6xl items-center gap-5 text-center md:text-left">
-		<h1 class="mb-4 sm:mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl animate-[fade-up_0.8s_ease-out_0.1s_both]">
+		<h1 class="mb-4 sm:mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl transition-[opacity,translate] duration-800 ease-out delay-100 starting:opacity-0 starting:translate-y-5 motion-reduce:transition-none">
 			Automate Your <span class="inline-flex"><GradientWaveText once={false} delay={3} triggerOnView>Business.</GradientWaveText></span>
 		</h1>
-		<div class="flex flex-wrap justify-center md:justify-start gap-3 animate-[fade-up_1.0s_ease-out_1.8s_both]">
+		<div class="flex flex-wrap justify-center md:justify-start gap-3 transition-[opacity,translate] duration-1000 ease-out delay-1800 starting:opacity-0 starting:translate-y-5 motion-reduce:transition-none">
 			<Button href={resolve('contact')} size="lg">Get Started</Button>
 			<Button href={resolve('nic')} variant="outline" size="lg">Learn More</Button>
 		</div>

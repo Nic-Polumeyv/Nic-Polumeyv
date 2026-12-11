@@ -111,8 +111,8 @@ const importantInfo = [
 	<meta name="description" content="Polumeyv LLC legal policies directory - Privacy Policy, Terms of Service, Cookie Policy, and Marketing Preferences." />
 </svelte:head>
 
-<div class="w-full pt-8 pb-8 md:pt-12 md:pb-12 lg:pt-16 lg:pb-16 xl:pt-20 xl:pb-20">
-	<div class="flex basis-full items-center justify-between gap-2 mb-8 md:mb-12 lg:mb-16">
+<div class="w-full px-4 md:px-8 lg:px-10 xl:px-12 pt-8 pb-8 md:pt-12 md:pb-12 lg:pt-16 lg:pb-16 xl:pt-20 xl:pb-20">
+	<div class="flex basis-full flex-col gap-2 mb-8 md:mb-12 lg:mb-16 md:flex-row md:items-center md:justify-between">
 		<Item.Title class="text-3xl! md:text-4xl! lg:text-5xl!">Legal & Policies</Item.Title>
 		<Item.Description class="text-base! lg:text-lg!">
 			Your trust is important to us. We're committed to being transparent about our practices and protecting your rights.
@@ -128,7 +128,7 @@ const importantInfo = [
 					<Item.Content>
 						<Item.Title>{policy.title}</Item.Title>
 						<Item.Description>{policy.description}</Item.Description>
-						<span class="text-xs text-foreground-subtle">Last updated: {policy.lastUpdated}</span>
+						<span class="text-xs text-muted-foreground">Last updated: {policy.lastUpdated}</span>
 					</Item.Content>
 				</Item.Root>
 			</a>
@@ -154,7 +154,7 @@ const importantInfo = [
 	</div>
 
 	<div class="flex flex-col items-center gap-3 py-4">
-		<p class="text-foreground-muted">Have questions about our policies?</p>
+		<p class="text-muted-foreground">Have questions about our policies?</p>
 		<Button href={resolve('contact')}>Contact Us Directly</Button>
 	</div>
 </div>

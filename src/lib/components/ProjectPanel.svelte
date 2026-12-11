@@ -74,26 +74,13 @@
 	function handleKeydown(e: KeyboardEvent) {
 		if (e.key === 'Escape' && open) close();
 	}
-
-	$effect(() => {
-		if (open) {
-			document.body.style.overflow = 'hidden';
-		}
-	});
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 
 {#if open && project}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
-	<div
-		class="fixed inset-0 z-50"
-		role="dialog"
-		aria-modal="true"
-		aria-label={project.title}
-		onoutroend={() => {
-			document.body.style.overflow = '';
-		}}>
+	<div class="project-panel fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={project.title}>
 		<!-- Backdrop -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
@@ -108,7 +95,7 @@
 			in:panelSlide
 			out:panelSlide={{ duration: 350, easing: cubicIn }}
 			class="absolute bg-background/95 backdrop-blur-xl border-border overflow-y-auto
-				max-md:bottom-0 max-md:inset-x-0 max-md:h-[95vh] max-md:rounded-t-3xl max-md:border-t max-md:translate-y-[calc(var(--slide)*100%)]
+				max-md:bottom-0 max-md:inset-x-0 max-md:h-[95%] max-md:rounded-t-3xl max-md:border-t max-md:translate-y-[calc(var(--slide)*100%)]
 				md:top-0 md:right-0 md:bottom-0 md:w-[62vw] md:max-w-4xl md:border-l md:origin-[right_center] md:perspective-midrange md:translate-x-[calc(var(--slide)*100%)] md:rotate-y-[calc(var(--slide)*12deg)]">
 			<!-- Close button -->
 			<button
@@ -186,3 +173,11 @@
 		</div>
 	</div>
 {/if}
+
+<style>
+	/* The page is locked for exactly as long as the dialog is in the DOM, its outro included. An element's own
+	   onoutroend never fires without a transition on that element, which left the page locked after the first close. */
+	:global(html:has(.project-panel)) {
+		overflow: hidden;
+	}
+</style>

@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
-	import { beforeNavigate } from '$app/navigation';
+	import { reloadOnNewDeploy } from '@polumeyv/kit/reload-on-deploy';
 	import './layout.css';
 	import { initTheme } from 'sheer-ui/components/theme-toggle';
-	import { Footer, Header } from 'sheer-ui/blocks';
-	import { page, updated } from '$app/state';
+	import { Footer } from 'sheer-ui/blocks';
 
 	const navLinks = [
 		{ label: 'Nic', href: resolve('nic') },
@@ -22,11 +21,7 @@
 
 	initTheme();
 
-	beforeNavigate(({ willUnload, to }) => {
-		if (updated.current && !willUnload && to?.url) {
-			location.href = to.url.href;
-		}
-	});
+	reloadOnNewDeploy();
 </script>
 
 <svelte:head>
@@ -35,13 +30,6 @@
 	<link rel="icon" href={asset('favicon.ico')} sizes="48x48" />
 	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 </svelte:head>
-
-<Header
-	brand="Polumeyv"
-	brandHref="/"
-	{navLinks}
-	showBorder={page.url.pathname !== '/'}
-	mobileId="polumeyv-mobile-nav" />
 
 <div class="bg-background flex flex-col">
 	{@render children()}

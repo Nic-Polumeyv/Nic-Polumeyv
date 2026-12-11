@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'sheer-ui/styles';
+@source '../../node_modules/@polumeyv/kit/src/app.html';
 @source '../../node_modules/sheer-ui/dist/blocks';
 @source '../../node_modules/sheer-ui/dist/components/badge';
 @source '../../node_modules/sheer-ui/dist/components/button';
@@ -11,24 +12,18 @@
 @source '../../node_modules/sheer-ui/dist/internal';
 @import '@fontsource-variable/inter';
 
-@keyframes fade-up {
-	from {
-		opacity: 0;
-		transform: translateY(20px);
+/* Inside [data-intro], which /nic's hero carries while its entrance plays. Reduced motion has no entrance, so there
+   these never apply and the finished page is what renders. */
+@custom-variant intro {
+	@media (prefers-reduced-motion: no-preference) {
+		&:where([data-intro] *) {
+			@slot;
+		}
 	}
 }
 
 @theme inline {
 	--animate-aurora: aurora 60s linear infinite;
-	--animate-marquee: marquee 20s linear infinite;
-	@keyframes marquee {
-		from {
-			transform: translateX(0);
-		}
-		to {
-			transform: translateX(-33.333%);
-		}
-	}
 	@keyframes aurora {
 		from {
 			background-position:
