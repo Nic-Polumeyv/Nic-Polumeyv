@@ -78,8 +78,8 @@
 	     and its delay is how long after the entrance it follows. -->
 	<section
 		data-intro={intro ? '' : undefined}
-		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0 -mt-16">
-		<div class="absolute inset-x-0 -top-16 bottom-0 z-0 transition-opacity duration-1000 intro:opacity-0">
+		class="relative min-h-svh flex items-center overflow-x-clip px-4 sm:px-6 md:px-16 lg:px-24 py-16 sm:py-0">
+		<div class="absolute inset-0 z-0 transition-opacity duration-1000 intro:opacity-0">
 			<div class="absolute inset-0 transition-opacity duration-800 opacity-0 dark:opacity-100">
 				<Particles class="absolute inset-0" quantity={80} size={0.5} staticity={30} ease={80} />
 			</div>
@@ -88,22 +88,10 @@
 			</div>
 		</div>
 
-		<!-- Nothing from here down to the heading is positioned or transformed (a flex item takes z-index without it):
-		     the heading's field fills its nearest positioned ancestor, and that has to be the whole section. -->
+		<!-- Not positioned or transformed (a flex item takes z-index without it): the entrance's canvas fills its nearest
+		     positioned ancestor, and that has to be the whole section. -->
 		<div class="z-10 w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
-			<div class="w-full sm:w-1/2 shrink-0">
-				<Entrance bind:intro />
-			</div>
-
-			<div
-				class="w-full sm:w-1/2 flex justify-center transition-[opacity,translate] duration-700 ease-in-out delay-100 intro:opacity-0 intro:translate-y-[30%] sm:intro:translate-x-[60%] sm:intro:translate-y-0">
-				<img
-					src="/about-nic.webp"
-					alt="Nic Polumeyv"
-					width="1529"
-					height="2114"
-					class="max-h-[40svh] sm:max-h-[55svh] w-auto rounded-xl object-contain" />
-			</div>
+			<Entrance bind:intro />
 		</div>
 	</section>
 

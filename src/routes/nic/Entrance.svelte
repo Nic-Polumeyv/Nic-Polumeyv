@@ -15,9 +15,13 @@
 	 * roles' letter pitch, into a row of glyphs as wide as the hero; that row closes in on the roles, whose cells land
 	 * on their letters the way "Hi" did.
 	 *
+	 * The beam also switches on a figure where the portrait goes: a stick man drawn in glyphs on a finer grid, the
+	 * cells under his lines lit and the rest dark, so the glyphs move as he does. He looks left, at the roles landing,
+	 * and right; then his head swells, his mouth opens, and the portrait grows out of it into its place.
+	 *
 	 * Nothing is drawn over anything: what is left of the field is the word, and what is left of the beam is the line.
-	 * Cells are only ever on or off, on one stepped beat. The real <h1> and <p> sit unseen in the same places the
-	 * whole time and take over, glyph for glyph, at the end.
+	 * Cells are only ever on or off, on one stepped beat. The real <h1>, <p> and <img> sit unseen in the same places
+	 * the whole time and take over at the end.
 	 */
 
 	/** True while the entrance plays; the page holds the rest of the hero back on it. Reduced motion has no entrance. */
@@ -52,8 +56,18 @@
 	const BREAKING = 180;
 	const BROKEN = BEAM + SWEEP * (1 + TRAIL) + 450;
 	const CLOSED = BROKEN + 900;
-	/** Both lines stand finished for a moment before the real ones take over. */
-	const END = CLOSED + 200;
+	// The figure, who is all there once the beam has passed: when he turns his head each way and back, taking TURN
+	// over each; when his head starts to swell, his mouth to open, and the portrait to come out of it, taking GROWS.
+	const LOOKS_LEFT = BEAM + 700;
+	const LOOKS_RIGHT = BEAM + 1500;
+	const LOOKS_BACK = BEAM + 2300;
+	const TURN = 220;
+	const SWELLS = BEAM + 2600;
+	const GAPES = SWELLS + 600;
+	const BORN = GAPES + 450;
+	const GROWS = 750;
+	/** Everything stands finished for a moment before the real elements take over. */
+	const END = BORN + GROWS + 100;
 
 	/** The beat the glyphs are redrawn on. */
 	const BEAT = 90;
@@ -72,18 +86,29 @@
 	const SEARCH = 1100;
 	const FIND = 600;
 	const SLOW = 220;
+	/** How near one of the figure's lines a cell has to be to be lit, in cells. */
+	const INK = 0.6;
+	/** The figure's cells are redrawn this far around the portrait's box, which it overshoots as it lands. */
+	const MARGIN = 16;
+
+	const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+	/** 0 until `from`, 1 from `over` later, and a straight line between. */
+	const ramp = (t: number, from: number, over: number) => Math.min(1, Math.max(0, (t - from) / over));
+	const ease = (k: number) => k * k * (3 - 2 * k);
 
 	const glyph = () => GLYPHS.charAt(Math.random() * GLYPHS.length);
 
 	let heading: HTMLElement | undefined = $state();
 	let roles: HTMLElement | undefined = $state();
+	let portrait: HTMLImageElement | undefined = $state();
 
 	const entrance: Attachment<HTMLCanvasElement> = (canvas) => {
 		if (prefersReducedMotion.current) return void (intro = false);
 
 		const ctx = canvas.getContext('2d');
 		const { clientWidth: width, clientHeight: height } = canvas;
-		if (!ctx || !width || !heading || !roles) return;
+		if (!ctx || !width || !heading || !roles || !portrait) return;
+		const photo = portrait;
 
 		const dpr = devicePixelRatio || 1;
 		canvas.width = width * dpr;
@@ -104,6 +129,7 @@
 			const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = ctx.measureText(text);
 			return {
 				font,
+				family: style.fontFamily,
 				left: letters.left - origin.left,
 				top: box.top - origin.top,
 				cellW: letters.width / text.length,
@@ -113,9 +139,14 @@
 		};
 
 		const row = laidOut(roles, ROLES);
-		// The heading second: the context is left on its font, which is what is drawn first.
-		const { left, top, cellW, cellH, baseline } = laidOut(heading, HEADING);
+		const { font, left, top, cellW, cellH, baseline } = laidOut(heading, HEADING);
 		ctx.fillStyle = ctx.shadowColor = getComputedStyle(heading).color;
+		ctx.imageSmoothingQuality = 'high';
+
+		// The portrait's box: the figure stands in it, and the portrait lands in it.
+		const box = photo.getBoundingClientRect();
+		const P = { x: box.left - origin.left, y: box.top - origin.top, w: box.width, h: box.height };
+		const corner = parseFloat(getComputedStyle(photo).borderRadius) || 0;
 
 		// ── The field ──
 
@@ -200,9 +231,107 @@
 				shown: '',
 				beam: false,
 			};
-		});
+			// Where the row would run through the figure, it leaves him room.
+		}).filter((c) => row.top > P.y + P.h + MARGIN || row.top + row.cellH < P.y - MARGIN || c.x + row.cellW < P.x - MARGIN || c.x > P.x + P.w + MARGIN);
 		const middle = row.top + row.cellH / 2;
 		const beamed = (from: number, to: number) => ctx.fillRect(from, middle - 1, to - from, 2);
+
+		// ── The figure ──
+
+		// A finer grid over the portrait's box, about thirty rows of it whatever its size.
+		const size = Math.max(9, P.h / 30);
+		const fine = `${size}px ${row.family}`;
+		ctx.font = fine;
+		const { width: fw, fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = ctx.measureText('0');
+		const fh = size * 1.2;
+		ctx.font = font;
+		const figure: { x: number; y: number; cx: number; cy: number; glyph: string; next: number; on: number; off: number; lit: boolean }[] = [];
+		for (let y = P.y; y < P.y + P.h; y += fh) {
+			for (let x = P.x; x < P.x + P.w; x += fw) {
+				figure.push({
+					x,
+					y: y + (fh - up - down) / 2 + up,
+					cx: x + fw / 2,
+					cy: y + fh / 2,
+					glyph: glyph(),
+					next: 0,
+					/** The beam's head passes over its column, and it is gone at some point while the portrait grows. */
+					on: BEAM + x / speed,
+					off: BORN + 100 + Math.random() * (GROWS - 200),
+					lit: false,
+				});
+			}
+		}
+
+		// How far a point is from a line or from the outline of an ellipse, in cells: a cell is taller than it is
+		// wide, and a line has to be one cell thick whichever way it runs.
+		const cellsTo = (dx: number, dy: number) => Math.hypot(dx / fw, dy / fh);
+		const toLine = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => {
+			const k = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+			return cellsTo(x - lerp(ax, bx, k), y - lerp(ay, by, k));
+		};
+		const toOutline = (x: number, y: number, cx: number, cy: number, rx: number, ry: number) => {
+			const a = Math.atan2((y - cy) / ry, (x - cx) / rx);
+			return cellsTo(x - cx - rx * Math.cos(a), y - cy - ry * Math.sin(a));
+		};
+
+		const U = P.h;
+		const mid = P.x + P.w / 2;
+		/** Where the portrait comes out: the middle of his mouth once his head has swollen and it is open. */
+		const born = P.y + 0.46 * U + 0.3 * 0.48 * P.w;
+
+		/** Lights the cells under the figure as he stands at `t`. */
+		const pose = (t: number) => {
+			// -1 as he looks left, 1 as he looks right; then how far his head has swollen and his mouth has opened.
+			const look = 2 * ramp(t, LOOKS_RIGHT, TURN) - ramp(t, LOOKS_LEFT, TURN) - ramp(t, LOOKS_BACK, TURN);
+			const swell = ease(ramp(t, SWELLS, GAPES - SWELLS));
+			const gape = ease(ramp(t, GAPES, BORN - GAPES));
+			const turned = look * (1 - swell);
+
+			// He leans his head the way he looks.
+			const R = lerp(0.13 * U, 0.48 * P.w, swell);
+			const hx = mid + turned * 0.06 * U;
+			const hy = P.y + lerp(0.17, 0.46, swell) * U;
+			const shoulder = hy + R + 0.02 * U;
+			const hip = Math.max(P.y + 0.62 * U, shoulder + 0.04 * U);
+			const foot = P.y + 0.98 * U;
+			// A hand hangs at his side, goes to his brow on the side he looks to, and is thrown out as his head swells.
+			const hand = (side: number) => {
+				const raised = Math.max(0, side * turned);
+				return [
+					lerp(lerp(mid + side * 0.17 * U, hx + side * R * 1.05, raised), mid + side * 0.47 * P.w, swell),
+					lerp(lerp(shoulder + 0.26 * U, hy - R * 0.35, raised), shoulder - 0.01 * U, swell),
+				] as const;
+			};
+			const [lx, ly] = hand(-1);
+			const [rx, ry] = hand(1);
+			// His eyes slide the way he looks. Each is the one cell nearest it until his head swells, then a disc.
+			const gaze = hx + turned * 0.2 * R;
+			const ex = 0.38 * R;
+			const ey = hy - 0.18 * R;
+			const eyed = (dx: number, dy: number) => cellsTo(dx, dy) <= 0.71 || Math.hypot(dx, dy) <= swell * 0.09 * R;
+			const mx = hx + turned * 0.15 * R;
+			const my = hy + lerp(0.42, 0.3, gape) * R;
+			const mw = lerp(0.28, 0.42, gape) * R;
+			const mh = Math.max(0.01, gape * 0.34 * R);
+
+			for (const c of figure) {
+				const { cx: x, cy: y } = c;
+				c.lit =
+					// His mouth, and nothing inside it; his head and his eyes, and nothing else inside it; then the rest of him.
+					toOutline(x, y, mx, my, mw, mh) <= INK ||
+					(((x - mx) / mw) ** 2 + ((y - my) / mh) ** 2 >= 1 &&
+						(toOutline(x, y, hx, hy, R, R) <= INK ||
+							eyed(x - gaze + ex, y - ey) ||
+							eyed(x - gaze - ex, y - ey) ||
+							(Math.hypot(x - hx, y - hy) >= R &&
+								(toLine(x, y, hx, hy + R, mid, hip) <= INK ||
+									toLine(x, y, mid, hip, mid - 0.13 * U, foot) <= INK ||
+									toLine(x, y, mid, hip, mid + 0.13 * U, foot) <= INK ||
+									toLine(x, y, hx, shoulder, lx, ly) <= INK ||
+									toLine(x, y, hx, shoulder, rx, ry) <= INK))));
+			}
+		};
 
 		const start = performance.now();
 		let last = -Infinity;
@@ -262,8 +391,38 @@
 						}
 					}
 				}
-				ctx.font = row.font;
+				if (beat) {
+					pose(t);
+					for (const c of figure) {
+						if (c.lit && t >= c.next) {
+							c.glyph = glyph();
+							c.next = t + restless();
+						}
+					}
+				}
 				ctx.clearRect(0, row.top - 12, width, row.cellH + 24);
+				ctx.clearRect(P.x - MARGIN, P.y - MARGIN, P.w + 2 * MARGIN, P.h + 2 * MARGIN);
+
+				ctx.font = fine;
+				for (const c of figure) if (c.lit && t >= c.on && t < c.off) ctx.fillText(c.glyph, c.x, c.y);
+
+				// The portrait comes out of his mouth small and lands in its box, a little past it and back.
+				const out = ramp(t, BORN, GROWS);
+				if (out && photo.complete && photo.naturalWidth) {
+					const scale = 1 + 2.1 * (out - 1) ** 3 + 1.1 * (out - 1) ** 2;
+					const w = P.w * scale;
+					const h = P.h * scale;
+					const x = mid - w / 2;
+					const y = lerp(born, P.y + P.h / 2, ease(out)) - h / 2;
+					ctx.save();
+					ctx.beginPath();
+					ctx.roundRect(x, y, w, h, corner * scale);
+					ctx.clip();
+					ctx.drawImage(photo, x, y, w, h);
+					ctx.restore();
+				}
+
+				ctx.font = row.font;
 				const head = speed * (t - BEAM);
 				const tail = Math.max(0, head - width * TRAIL);
 				if (tail < width) beamed(tail, Math.min(head, width));
@@ -288,11 +447,20 @@
 
 <!-- Each as large as fits one line of its column: a letter of the heading is 0.85em wide with its tracking, one of
      the roles 0.6em. -->
-<div class="@container font-mono whitespace-nowrap">
+<div class="@container w-full shrink-0 font-mono whitespace-nowrap sm:w-1/2">
 	<h1 bind:this={heading} class="mb-4 font-medium text-[clamp(1.5rem,calc(100cqw/13),3rem)] leading-[1.35] tracking-[0.25em] intro:opacity-0">
 		{HEADING}
 	</h1>
 	<p bind:this={roles} class="mb-4 text-[clamp(0.625rem,calc(100cqw/27),1rem)] intro:opacity-0">{ROLES}</p>
+</div>
+<div class="flex w-full justify-center sm:w-1/2">
+	<img
+		bind:this={portrait}
+		src="/about-nic.webp"
+		alt="Nic Polumeyv"
+		width="1529"
+		height="2114"
+		class="max-h-[40svh] w-auto rounded-xl object-contain intro:opacity-0 sm:max-h-[55svh]" />
 </div>
 {#if intro}
 	<canvas {@attach entrance} class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
