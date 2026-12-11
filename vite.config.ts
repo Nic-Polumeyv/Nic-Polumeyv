@@ -1,13 +1,12 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-static';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, searchForWorkspaceRoot } from 'vite';
-import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig({
 	css: { lightningcss: { errorRecovery: true } },
 	envDir: '../../../',
-	define: { __APP_VERSION__: JSON.stringify(pkg.version) },
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -18,6 +17,10 @@ export default defineConfig({
 			}),
 			env: {
 				dir: '../../..',
+			},
+			files: {
+				appTemplate: fileURLToPath(new URL('../../shared/kit/src/app.html', import.meta.url)),
+				hooks: { server: fileURLToPath(new URL('../../shared/kit/src/hooks.server.static.ts', import.meta.url)) },
 			},
 			experimental: {
 				remoteFunctions: true,

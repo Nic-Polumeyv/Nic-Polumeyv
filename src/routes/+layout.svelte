@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
-	import { beforeNavigate } from '$app/navigation';
+	import { reloadOnNewDeploy } from '@polumeyv/kit/reload-on-deploy';
 	import './layout.css';
 	import { initTheme } from 'sheer-ui/components/theme-toggle';
 	import { Footer, Header } from 'sheer-ui/blocks';
-	import { page, updated } from '$app/state';
+	import { page } from '$app/state';
 
 	const navLinks = [
 		{ label: 'Nic', href: resolve('nic') },
@@ -22,11 +22,7 @@
 
 	initTheme();
 
-	beforeNavigate(({ willUnload, to }) => {
-		if (updated.current && !willUnload && to?.url) {
-			location.href = to.url.href;
-		}
-	});
+	reloadOnNewDeploy();
 </script>
 
 <svelte:head>
