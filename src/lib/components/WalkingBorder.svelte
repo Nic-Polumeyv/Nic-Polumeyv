@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { tick } from 'svelte';
 	import type { Snippet } from 'svelte';
 
 	const CONFIG = {
@@ -34,7 +33,6 @@
 			opacity: 0.2,
 			fadeTime: 1500,
 		},
-		initDelay: 100,
 	};
 
 	let {
@@ -49,8 +47,6 @@
 
 	// DOM refs
 	let containerRef!: HTMLElement;
-	let contentRef!: HTMLElement;
-	let walkerRef!: HTMLElement;
 	let footMarkerRef!: HTMLElement;
 	let figureGroupRef!: SVGGElement;
 	let headRef!: SVGCircleElement;
@@ -66,8 +62,7 @@
 	let frontArmLowerRef!: SVGLineElement;
 
 	// State that actually triggers reactivity (not animation values)
-	let offsetPath = $state('');
-	let walkerReady = $derived(offsetPath !== '');
+	let offScreen = $state(true);
 
 	// Scaled dimensions (constants)
 	const S = CONFIG.walker.scale;
@@ -137,7 +132,7 @@
 		let footX = 0;
 		let footY = 0;
 		let footDue = false;
-		if (showFootprints && timestamp - lastFootprintTime > CONFIG.footprints.interval && containerRef && walkerReady) {
+		if (showFootprints && timestamp - lastFootprintTime > CONFIG.footprints.interval && containerRef) {
 			lastFootprintTime = timestamp;
 			const fr = footMarkerRef.getBoundingClientRect();
 			const cr = containerRef.getBoundingClientRect();
@@ -216,54 +211,26 @@
 		setTimeout(() => fp.remove(), CONFIG.footprints.fadeTime);
 	}
 
-	// The card's outline pushed out by `pivot`, which the walker rides at that height above his feet. The push rounds
-	// every corner about the card's own, so on a square card his feet hold the corner while his body swings round it.
-	function generatePath(w: number, h: number, r: number): string {
-		const inner = Math.min(r, Math.min(w, h) / 2);
-		const outer = inner + pivot;
-		return [
-			// Mid-edge, where he stands when reduced motion stops the walk: at a corner half of him hangs off the card.
-			`M ${w / 2} ${-pivot}`,
-			`L ${w - inner} ${-pivot}`,
-			`A ${outer} ${outer} 0 0 1 ${w + pivot} ${inner}`,
-			`L ${w + pivot} ${h - inner}`,
-			`A ${outer} ${outer} 0 0 1 ${w - inner} ${h + pivot}`,
-			`L ${inner} ${h + pivot}`,
-			`A ${outer} ${outer} 0 0 1 ${-pivot} ${h - inner}`,
-			`L ${-pivot} ${inner}`,
-			`A ${outer} ${outer} 0 0 1 ${inner} ${-pivot}`,
-			'Z',
-		].join(' ');
-	}
-
-	function updatePath() {
-		if (!contentRef) return;
-		const card = contentRef.firstElementChild as HTMLElement | null;
-		if (!card) return;
-		const rect = card.getBoundingClientRect();
-		if (rect.width === 0 || rect.height === 0) return;
-		const borderRadius = parseFloat(getComputedStyle(card).borderRadius) || 0;
-		offsetPath = generatePath(rect.width, rect.height, borderRadius);
-	}
-
 	// Attachment reads no reactive state synchronously, so it runs once per mount
-	function setup() {
-		tick().then(() => setTimeout(updatePath, CONFIG.initDelay));
-
-		// Debounced resize observer — avoid restarting offset-path mid-frame on continuous drag
-		let resizeTimer: ReturnType<typeof setTimeout>;
-		const resizeObserver = new ResizeObserver(() => {
-			clearTimeout(resizeTimer);
-			resizeTimer = setTimeout(updatePath, 100);
-		});
-		if (contentRef) resizeObserver.observe(contentRef);
-
-		animationFrameId = requestAnimationFrame(animate);
+	function setup(node: HTMLElement) {
+		// He stands figureHeight past the card's edge; the margin has him walking before any of him shows.
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const { isIntersecting } = entries.at(-1)!;
+				offScreen = !isIntersecting;
+				cancelAnimationFrame(animationFrameId);
+				if (!isIntersecting) return;
+				// The first frame back steps the limbs by zero, not by the time spent off screen
+				lastTimestamp = 0;
+				animationFrameId = requestAnimationFrame(animate);
+			},
+			{ rootMargin: `${Math.ceil(figureHeight) * 2}px` },
+		);
+		observer.observe(node);
 
 		return () => {
-			resizeObserver.disconnect();
+			observer.disconnect();
 			cancelAnimationFrame(animationFrameId);
-			clearTimeout(resizeTimer);
 		};
 	}
 </script>
@@ -279,7 +246,7 @@
 		--fp-opacity: {CONFIG.footprints.opacity};
 		--fp-fade: {CONFIG.footprints.fadeTime}ms;
 	">
-	<div bind:this={walkerRef} class="walker" class:walker-ready={walkerReady} style={offsetPath ? `offset-path: path('${offsetPath}');` : ''}>
+	<div class={['walker', { paused: offScreen }]}>
 		<div bind:this={footMarkerRef} class="pointer-events-none absolute bottom-0 left-1/2 size-px"></div>
 		<svg class="stick-figure" viewBox="0 0 {figureWidth} {figureHeight}" width={figureWidth} height={figureHeight}>
 			<g bind:this={figureGroupRef}>
@@ -297,7 +264,7 @@
 		</svg>
 	</div>
 
-	<div bind:this={contentRef} class="relative z-10">
+	<div class="relative z-10">
 		{@render children?.()}
 	</div>
 </div>
@@ -309,14 +276,20 @@
 		left: 0;
 		z-index: 20;
 		color: currentColor;
-		opacity: 0;
 		animation: walk-path var(--walk-duration) linear infinite;
+		/* The card's outline pushed out by --pivot, which he rides at that height above his feet. inset() measures this
+		   root, which is the card's size, and rounding by --pivot centres each turn on the card's corner, so his feet hold
+		   the corner while his body swings round it. */
+		offset-path: inset(calc(-1 * var(--pivot)) round var(--pivot));
 		offset-rotate: auto;
 		offset-anchor: center calc(100% - var(--pivot));
 	}
 
-	.walker.walker-ready {
-		opacity: 1;
+	/* Hidden too: his lines have no coordinates until a frame has run, and the observer answers a frame after he
+	   scrolls into reach. */
+	.walker.paused {
+		animation-play-state: paused;
+		visibility: hidden;
 	}
 
 	@keyframes walk-path {
@@ -351,8 +324,12 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		/* The path starts at the top-left corner, where half of him hangs off the card: stand him mid-top, feet on the edge. */
 		.walker {
 			animation: none;
+			offset-path: none;
+			left: 50%;
+			translate: -50% -100%;
 		}
 	}
 </style>
