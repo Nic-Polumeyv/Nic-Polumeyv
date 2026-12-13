@@ -454,13 +454,15 @@
 	<p bind:this={roles} class="mb-4 text-[clamp(0.625rem,calc(100cqw/27),1rem)] intro:opacity-0">{ROLES}</p>
 </div>
 <div class="flex w-full justify-center sm:w-1/2">
+	<!-- A definite width, so the box exists before the image's bytes do: the entrance measures it at mount, and the
+	     attributes alone only give a ratio. -->
 	<img
 		bind:this={portrait}
 		src="/about-nic.webp"
 		alt="Nic Polumeyv"
 		width="1529"
 		height="2114"
-		class="max-h-[40svh] w-auto rounded-xl object-contain intro:opacity-0 sm:max-h-[55svh]" />
+		class="w-[calc(40svh*1529/2114)] rounded-xl intro:opacity-0 sm:w-[calc(55svh*1529/2114)]" />
 </div>
 {#if intro}
 	<canvas {@attach entrance} class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
