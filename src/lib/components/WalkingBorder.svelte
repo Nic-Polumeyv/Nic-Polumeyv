@@ -275,7 +275,6 @@
 		top: 0;
 		left: 0;
 		z-index: 20;
-		color: currentColor;
 		animation: walk-path var(--walk-duration) linear infinite;
 		/* The card's outline pushed out by --pivot, which he rides at that height above his feet. inset() measures this
 		   root, which is the card's size, and rounding by --pivot centres each turn on the card's corner, so his feet hold
