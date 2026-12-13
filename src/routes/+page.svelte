@@ -146,7 +146,7 @@
 		</div>
 	</section>
 
-	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
+	<section class="px-4 sm:px-6 md:px-16 lg:px-24 py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto w-full" {@attach scrollReveal({ y: 40 })}>
 			<div class="mb-12 md:mb-16 text-center md:text-left">
 				<h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">University of Georgia</h2>
@@ -185,9 +185,9 @@
 		</div>
 	</section>
 
-	<section class="border-t px-4 sm:px-6 md:px-16 lg:px-24 py-20 sm:py-24 md:py-32">
+	<section class="px-4 sm:px-6 md:px-16 lg:px-24 py-24 md:py-32">
 		<div class="max-w-6xl 2xl:max-w-384 mx-auto">
-			<div class="mb-8 lg:mb-14" {@attach scrollReveal({ y: 40 })}>
+			<div class="mb-12 md:mb-16" {@attach scrollReveal({ y: 40 })}>
 				<h2 class="mb-2 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">What I Build</h2>
 				<p class="text-sm text-muted-foreground sm:text-base lg:text-lg">Scheduling, client management, and workflow automation for businesses.</p>
 			</div>
@@ -241,7 +241,7 @@
 	</section>
 
 	<!-- overflow-x-clip: the walker steps past the card's edge, and on a phone that is past the screen's. -->
-	<section id="connect" class="border-t grid place-items-center overflow-x-clip px-4 sm:px-6 py-24 md:py-32">
+	<section id="connect" class="grid place-items-center overflow-x-clip px-4 sm:px-6 py-24 md:py-32">
 		<WalkingBorder duration={10}>
 			<Card.Root class="border-transparent gap-8! py-10! md:py-12! text-center">
 				<Card.Header>
